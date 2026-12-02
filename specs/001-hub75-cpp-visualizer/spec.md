@@ -15,6 +15,7 @@
 - Q: Should v1 be scoped to validate only this exact controller-and-panel pair, or support a broader set of HUB75 hardware from day one? → A: Scope v1 to this exact controller + panel pair as the required baseline target.
 - Q: How should v1 decide that simulator and hardware output are equivalent for acceptance testing? → A: Basic match: parity is validated by manual reviewer sign-off only.
 - Q: Should users be allowed to select dimensions/configuration that do not match the v1 baseline panel? → A: No. Users can select only dimensions/configuration that match the specified v1 panel.
+- Q: What evidence must a reviewer provide to sign off simulator-versus-hardware parity for each reference scenario? → A: Single-user self-verification only; no additional evidence artifacts are required.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -104,6 +105,7 @@ system reports actionable errors and does not launch a misleading run state.
   required for v1 experiments, constrained to values that match the v1 baseline panel profile.
 - **FR-007**: System MUST preserve functional visual parity expectations between simulator output and
   hardware output through documented manual reviewer sign-off criteria for each reference scenario.
+  In v1, sign-off MAY be self-verification by the single operator without mandatory media artifacts.
 - **FR-008**: System MUST provide user-facing documentation for simulation workflow, hardware workflow,
   and known constraints for v1.
 - **FR-009**: System MUST include automated tests that validate simulation execution, build/run
@@ -152,4 +154,6 @@ system reports actionable errors and does not launch a misleading run state.
 - Users provide valid project context and toolchain prerequisites needed to compile C++ application
   code for both simulator and supported controller targets.
 - Visual parity in v1 is accepted by manual reviewer sign-off on documented reference scenarios.
+- V1 parity sign-off is performed by a single operator and does not require separate evidence
+  artifacts beyond the sign-off result.
 - Authentication, collaboration, and cloud-hosted execution are out of scope for v1.
