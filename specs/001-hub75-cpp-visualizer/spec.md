@@ -16,6 +16,7 @@
 - Q: How should v1 decide that simulator and hardware output are equivalent for acceptance testing? → A: Basic match: parity is validated by manual reviewer sign-off only.
 - Q: Should users be allowed to select dimensions/configuration that do not match the v1 baseline panel? → A: No. Users can select only dimensions/configuration that match the specified v1 panel.
 - Q: What evidence must a reviewer provide to sign off simulator-versus-hardware parity for each reference scenario? → A: Single-user self-verification only; no additional evidence artifacts are required.
+- Q: What documentation and sample applications are required for v1 onboarding and deployment? → A: Provide a manual describing project purpose, simulator usage, and real-hardware deployment, plus two compile-ready application examples that run in the simulator.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -77,6 +78,9 @@ system reports actionable errors and does not launch a misleading run state.
    clear error feedback and no successful simulation/hardware run is shown.
 2. **Given** a previously failed build that is corrected, **When** the user retries, **Then** the
    run starts normally and outputs visuals.
+3. **Given** a new user onboarding to the project, **When** they follow the v1 manual, **Then** they
+  can understand project purpose, run the simulator, and deploy application code to baseline
+  hardware without additional undocumented steps.
 
 ---
 
@@ -108,6 +112,8 @@ system reports actionable errors and does not launch a misleading run state.
   In v1, sign-off MAY be self-verification by the single operator without mandatory media artifacts.
 - **FR-008**: System MUST provide user-facing documentation for simulation workflow, hardware workflow,
   and known constraints for v1.
+- **FR-012**: System MUST provide a v1 manual describing what the project is, how the simulator is
+  used, and how application code is deployed to baseline real hardware.
 - **FR-009**: System MUST include automated tests that validate simulation execution, build/run
   workflow behavior, and parity-critical scenarios.
 - **FR-010**: System MUST define the v1 baseline hardware target as the controller in user-provided
@@ -115,6 +121,8 @@ system reports actionable errors and does not launch a misleading run state.
   `1005004933061424`.
 - **FR-011**: System MUST prevent users from selecting dimensions/configuration values that do not
   match the v1 baseline panel profile and MUST provide clear corrective feedback.
+- **FR-013**: System MUST provide two distinct compile-ready application code examples that can run in
+  the simulator using documented steps.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -142,6 +150,10 @@ system reports actionable errors and does not launch a misleading run state.
   setup/run steps.
 - **SC-005**: 100% of invalid panel-mismatch configuration attempts in acceptance tests are blocked
   with user-visible corrective guidance.
+- **SC-006**: 100% of v1 releases include one manual covering project purpose, simulator usage, and
+  hardware deployment workflow.
+- **SC-007**: 100% of v1 releases include two documented simulator-compatible example applications
+  that compile successfully in acceptance validation.
 
 ## Assumptions
 
@@ -156,4 +168,5 @@ system reports actionable errors and does not launch a misleading run state.
 - Visual parity in v1 is accepted by manual reviewer sign-off on documented reference scenarios.
 - V1 parity sign-off is performed by a single operator and does not require separate evidence
   artifacts beyond the sign-off result.
+- The v1 manual and two simulator-ready example applications are mandatory deliverables for release.
 - Authentication, collaboration, and cloud-hosted execution are out of scope for v1.

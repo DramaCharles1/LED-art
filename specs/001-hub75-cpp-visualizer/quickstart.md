@@ -1,0 +1,72 @@
+# Quickstart: Validate HUB75 C++ LED Visualizer V1
+
+## Prerequisites
+- Linux development environment
+- CMake and a C++17-capable compiler
+- SDL2 development libraries
+- Catch2 available to the build
+- Baseline controller and HUB75 panel connected for hardware validation
+
+## 1) Configure and build
+From repository root:
+
+```bash
+cmake -S . -B build
+cmake --build build
+```
+
+Expected outcome:
+- Build completes successfully for shared core and simulator target.
+
+## 2) Run simulator with sample app
+
+```bash
+./build/bin/ledart run --target simulator --source apps/demo --entry main.cpp --profile v1-baseline
+```
+
+Expected outcome:
+- Simulator window opens.
+- Virtual HUB75 panel updates frames from sample app logic.
+
+## 3) Validate profile constraints
+
+```bash
+./build/bin/ledart validate-profile --profile v1-baseline
+```
+
+Expected outcome:
+- Validation succeeds for baseline profile.
+- Non-matching profile attempts are rejected with corrective message.
+
+## 4) Run unit tests
+
+```bash
+ctest --test-dir build --output-on-failure
+```
+
+Expected outcome:
+- Catch2 unit tests for shared rendering/animation logic pass.
+
+## 5) Run hardware baseline target
+
+```bash
+./build/bin/ledart run --target hardware-baseline --source apps/demo --entry main.cpp --profile v1-baseline
+```
+
+Expected outcome:
+- Same app logic executes on baseline controller.
+- Connected HUB75 panel shows expected visual behavior.
+
+## 6) Record parity sign-off
+
+```bash
+./build/bin/ledart parity signoff --scenario scenario-01 --sim-run run-sim-01 --hw-run run-hw-01 --result accepted --notes "single-user verification"
+```
+
+Expected outcome:
+- Parity result is recorded for the reference scenario.
+
+## Validation Notes
+- Use `contracts/cli-contract.md` for command behavior and error semantics.
+- Use `contracts/profile-contract.md` for baseline profile validation expectations.
+- Use `data-model.md` for run/parity record semantics used during testing.
