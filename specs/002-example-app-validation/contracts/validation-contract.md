@@ -38,6 +38,14 @@ For each failed example, output MUST include:
 - Candidate can be marked done only when validation result is `PASS`.
 - Failed validation MUST block done status.
 
+## CI Enforcement Contract
+- Pull requests targeting protected branches MUST execute CI done-gate validation.
+- Required CI command: `scripts/validation/validate_done_gate.sh --record --candidate <PR_SHA>`.
+- CI MUST publish required status check `example-validation`.
+- Protected-branch merge policy MUST block merge when `example-validation` is failing or missing.
+- Enforcement verification evidence MUST include a repository settings screenshot showing
+  `example-validation` configured as a required status check.
+
 ## Repeatability Contract
 - Validation MUST use the same documented commands/steps across runs unless documentation is
   explicitly updated.

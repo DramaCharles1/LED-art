@@ -52,7 +52,28 @@ scripts/validation/validate_done_gate.sh --record --candidate "$BRANCH"
 Expected outcome:
 - Validation run result is PASS only if both examples pass compile, run, and all visual checks.
 
-## 6) Failure Handling
+## 6) Protected-Branch CI Enforcement
+
+CI for pull requests targeting protected branches runs:
+
+```bash
+scripts/validation/validate_done_gate.sh --record --candidate "$PR_SHA"
+```
+
+Expected outcome:
+- CI publishes required status check `example-validation`.
+- Merge remains blocked when `example-validation` is failing or missing.
+
+## 7) Capture Enforcement Verification Evidence
+
+Capture a repository settings screenshot showing `example-validation` configured as a required
+status check for protected branches.
+
+Expected outcome:
+- Screenshot evidence is stored in the validation artifacts location documented by the team.
+- Enforcement verification record links the evidence to the candidate being validated.
+
+## 8) Failure Handling
 - If any step fails, capture:
   - example identifier,
   - failed step (`compile` or `run`),

@@ -11,6 +11,8 @@
 Define and validate a done-gate workflow requiring two example applications to compile and run in
 the simulator before completion is accepted. Include explicit pass/fail checks for visual output
 content, timing tolerance, and loop behavior for each example, plus actionable failure reporting.
+Enforce this workflow in CI for pull requests targeting protected branches using required status
+check `example-validation`.
 
 ## Technical Context
 
@@ -23,12 +25,15 @@ content, timing tolerance, and loop behavior for each example, plus actionable f
 **Language/Version**: C++17 (example applications and simulator runtime context)
 
 **Primary Dependencies**: CMake build tooling, SDL2 simulator runtime, baseline test harness tooling
-for validation execution and reporting
+for validation execution and reporting, repository CI with protected-branch status checks
 
 **Storage**: File-based artifacts only (example source, docs, run logs, validation records)
 
 **Testing**: Repeatable simulator compile/run validation for two examples; explicit visual-output
-category checks (`content`, `timing`, `loop`); done-gate pass/fail checks
+category checks (`content`, `timing`, `loop`); done-gate pass/fail checks; CI execution via
+`scripts/validation/validate_done_gate.sh --record --candidate <PR_SHA>`; manual branch-protection
+verification evidence via repository settings screenshot showing required status check
+`example-validation`
 
 **Target Platform**: Linux desktop simulator environment used by project contributors
 
@@ -38,7 +43,10 @@ category checks (`content`, `timing`, `loop`); done-gate pass/fail checks
 runs following documented steps
 
 **Constraints**: Exactly two maintained examples; no manual source edits required during validation;
-actionable failure reporting is required; each example must pass content, timing, and loop checks
+actionable failure reporting is required; each example must pass content, timing, and loop checks;
+pull requests targeting protected branches must be blocked from merge when required status check
+`example-validation` is failing or missing; enforcement verification uses manual screenshot evidence
+captured from repository branch-protection settings
 
 **Scale/Scope**: Single-operator workflow for v1 done validation across two simulator examples
 
@@ -52,7 +60,8 @@ Pre-Phase-0 Gate Review (PASS):
 - Principle II (C++-Driven Creative Iteration): Ensures C++ example applications remain runnable in
   simulator workflow.
 - Principle III (Testing Is Non-Negotiable): Introduces explicit done-gate checks for two examples,
-  including visual check categories that are objectively pass/fail.
+  including visual check categories that are objectively pass/fail, and enforces merge gating via
+  required CI status check `example-validation` on protected branches with verification evidence.
 - Principle IV (Documentation as Product Surface): Requires documented compile/run steps and failure
   handling guidance.
 - Principle V (Maintainable Engineering Quality): Uses repeatable validation criteria and consistent
@@ -60,6 +69,8 @@ Pre-Phase-0 Gate Review (PASS):
 
 Post-Phase-1 Design Re-Check (PASS):
 - Artifacts define repeatable validation process, entities, and contracts for done-gate enforcement.
+- Artifacts define protected-branch CI enforcement, required status-check policy, and manual
+  verification evidence requirements.
 - No constitution violations identified; no waivers required.
 
 ## Project Structure

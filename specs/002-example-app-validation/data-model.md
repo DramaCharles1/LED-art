@@ -51,10 +51,21 @@
   - `record_id` (string): Unique checkpoint identifier.
   - `candidate_ref` (string): Change/build reference.
   - `validation_run_id` (string): Linked validation run.
+  - `required_status_check` (string): Required CI status check name (`example-validation`).
+  - `enforcement_scope` (enum): `protected-branches`.
+  - `ci_validation_command` (string): Required CI command invocation for done gate.
+  - `enforcement_verification_method` (enum): `manual-screenshot`.
+  - `enforcement_evidence_path` (string): Path/reference to repository settings screenshot evidence.
   - `done_status` (enum): `eligible`, `blocked`.
   - `recorded_at` (datetime): Checkpoint timestamp.
 - Validation rules:
   - `done_status` is `eligible` only when linked validation run is `passed`.
+  - `done_status` is `blocked` when `required_status_check` is missing or failing for protected-
+    branch pull requests.
+  - `ci_validation_command` must match
+    `scripts/validation/validate_done_gate.sh --record --candidate <PR_SHA>`.
+  - `enforcement_verification_method` must be `manual-screenshot`.
+  - `enforcement_evidence_path` is required for protected-branch enforcement verification records.
 
 ## Relationships
 - `Validation Run` 1-to-many `Example Validation Result`
