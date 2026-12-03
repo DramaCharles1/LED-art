@@ -21,6 +21,8 @@
 ### Session 2026-12-03
 
 - Q: What additional completion gate is required for sample applications in v1? → A: The feature is not done unless required example application code compiles and runs successfully in the simulator.
+- Q: Which pull requests must be blocked by a required passing CI status check before merge for v1 done-gate compliance? → A: All pull requests must be blocked until required CI status checks are passing.
+- Q: Which exact CI quality gates must be required to pass before pull-request merge in v1? → A: Require `example-validation` plus formatting check plus static-analysis check plus simulator build/test plus controller-board build/test.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -85,6 +87,9 @@ system reports actionable errors and does not launch a misleading run state.
 3. **Given** a new user onboarding to the project, **When** they follow the v1 manual, **Then** they
   can understand project purpose, run the simulator, and deploy application code to baseline
   hardware without additional undocumented steps.
+4. **Given** a pull request is proposed for merge, **When** merge is attempted,
+  **Then** merge is blocked unless required CI gates are all passing: `example-validation`,
+  formatting check, static-analysis check, simulator build/test, and controller-board build/test.
 
 ---
 
@@ -128,6 +133,9 @@ system reports actionable errors and does not launch a misleading run state.
 - **FR-013**: System MUST provide two distinct compile-ready application code examples that can run in
   the simulator using documented steps. A v1 release is not complete unless required example
   applications are validated by acceptance checks to both compile and run in the simulator.
+- **FR-014**: System MUST enforce merge blocking for all pull requests by
+  requiring all required CI gates to pass before merge is allowed: `example-validation`,
+  formatting check, static-analysis check, simulator build/test, and controller-board build/test.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -161,6 +169,11 @@ system reports actionable errors and does not launch a misleading run state.
   that compile and run successfully in acceptance validation.
 - **SC-008**: A v1 release is considered done only when the required manual and required simulator
   example application validations are complete and passing.
+- **SC-009**: 100% of pull requests are blocked from merge when the
+  `example-validation` status check is missing or failing.
+- **SC-010**: 100% of pull requests are blocked from merge when any
+  required CI quality gate is missing or failing: formatting check, static-analysis check,
+  simulator build/test, or controller-board build/test.
 
 ## Assumptions
 

@@ -18,15 +18,16 @@ cmake --build build
 Expected outcome:
 - Build completes successfully for shared core and simulator target.
 
-## 2) Run simulator with sample app
+## 2) Run simulator with required example applications
 
 ```bash
-./build/bin/ledart run --target simulator --source apps/demo --entry main.cpp --profile v1-baseline
+./build/bin/ledart run --target simulator --source apps/examples/example1 --entry main.cpp --profile v1-baseline
+./build/bin/ledart run --target simulator --source apps/examples/example2 --entry main.cpp --profile v1-baseline
 ```
 
 Expected outcome:
-- Simulator window opens.
-- Virtual HUB75 panel updates frames from sample app logic.
+- Both example applications compile and launch in simulator mode.
+- Virtual HUB75 panel updates frames from each example application.
 
 ## 3) Validate profile constraints
 
@@ -47,10 +48,10 @@ ctest --test-dir build --output-on-failure
 Expected outcome:
 - Catch2 unit tests for shared rendering/animation logic pass.
 
-## 5) Run hardware baseline target
+## 5) Run hardware baseline target with a validated example app
 
 ```bash
-./build/bin/ledart run --target hardware-baseline --source apps/demo --entry main.cpp --profile v1-baseline
+./build/bin/ledart run --target hardware-baseline --source apps/examples/example1 --entry main.cpp --profile v1-baseline
 ```
 
 Expected outcome:
@@ -66,7 +67,19 @@ Expected outcome:
 Expected outcome:
 - Parity result is recorded for the reference scenario.
 
+## 7) Validate pull-request merge gate
+
+Confirm repository policy for all pull requests requires passing CI quality gates:
+
+- Required gates: `example-validation`, formatting check, static-analysis check,
+  simulator build/test, controller-board build/test
+- Merge policy: pull requests are blocked when any required gate is missing or failing
+
+Expected outcome:
+- Pull-request merges are blocked until all required gates report success.
+
 ## Validation Notes
 - Use `contracts/cli-contract.md` for command behavior and error semantics.
 - Use `contracts/profile-contract.md` for baseline profile validation expectations.
+- Use `contracts/release-gate-contract.md` for pull-request merge-gate rules.
 - Use `data-model.md` for run/parity record semantics used during testing.

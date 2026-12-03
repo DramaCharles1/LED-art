@@ -46,13 +46,27 @@
   - GoogleTest: acceptable but not selected to keep setup minimal.
   - Fully automated image-diff parity in v1: rejected as higher complexity than required.
 
-## Decision 7: Use clang-format only for code quality tooling in v1
-- Decision: Enforce clang-format and defer heavier lint/static-analysis stacks until post-v1.
-- Rationale: Keeps quality baseline with minimal operational overhead.
+## Decision 7: Keep code quality checks lightweight but CI-enforced in v1
+- Decision: Enforce formatting and static-analysis checks in CI as required merge gates, while
+  keeping the tooling scope minimal and implementation-focused.
+- Rationale: Meets clarified governance requirements without broadening v1 into a heavyweight toolchain initiative.
 - Alternatives considered:
-  - Add clang-tidy and extra linters now: rejected due to setup overhead for first release.
+  - Formatting-only checks: rejected because clarified requirements now require static-analysis gating.
+  - Broad multi-tool quality suite: rejected as unnecessary for v1 delivery.
+
+## Decision 8: Enforce required CI quality gates on all pull requests
+- Decision: Require all pull requests to be merge-blocked unless required CI quality gates are
+  present and passing: `example-validation`, formatting check, static-analysis check,
+  simulator build/test, and controller-board build/test.
+- Rationale: Satisfies clarified governance and constitution constraints by enforcing merge
+  blocking uniformly across all code changes.
+- Alternatives considered:
+  - Release-label-only enforcement: rejected because non-release pull requests would not be
+    constitution-compliant.
+  - Enforce status checks only by convention (no branch policy): rejected due to weak compliance.
 
 ## Clarification Resolution Summary
 All technical context unknowns are resolved for planning scope:
 - Language, build, simulator, hardware adapter, testing, and formatting strategy are selected.
 - Baseline hardware scope and configuration constraints are fixed by prior clarify decisions.
+- Pull-request CI gate policy and required quality gate set are explicitly selected.

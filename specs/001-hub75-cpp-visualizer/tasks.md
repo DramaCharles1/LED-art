@@ -1,126 +1,134 @@
 # Tasks: HUB75 C++ LED Visualizer V1
 
 **Input**: Design documents from `specs/001-hub75-cpp-visualizer/`
-**Prerequisites**: `plan.md` (required), `spec.md` (required for user stories), `research.md`, `data-model.md`, `contracts/`, `quickstart.md`
+**Prerequisites**: `plan.md` (required), `spec.md` (required), `research.md`, `data-model.md`, `contracts/`, `quickstart.md`
 
-**Tests**: Automated tests are required by `FR-009`; include unit and parity-focused integration coverage.
+**Tests**: Automated tests are required by `FR-009` and constitution testing principles.
 
-**Organization**: Tasks are grouped by user story so each story can be implemented and validated independently.
+**Organization**: Tasks are grouped by user story to allow independent implementation and validation.
 
 ## Format: `[ID] [P?] [Story] Description`
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-**Purpose**: Initialize C++ project skeleton, build system, and quality baseline.
+**Purpose**: Initialize repository structure, build graph, and base workflow assets.
 
-- [ ] T001 Create repository source layout in `core/include/`, `core/src/`, `platform/sim_sdl2/include/`, `platform/sim_sdl2/src/`, `platform/hw_esp32_hub75/include/`, `platform/hw_esp32_hub75/src/`, `apps/demo/`, `apps/examples/example1/`, `apps/examples/example2/`, `tests/unit/`, `tests/parity/`, and `docs/hardware/`.
-- [ ] T002 Create root build configuration in `CMakeLists.txt` and `cmake/Dependencies.cmake` for C++17, SDL2, and Catch2 targets.
-- [ ] T003 [P] Configure formatting rules in `.clang-format` and add a formatter helper script at `scripts/dev/format.sh`.
-- [ ] T004 [P] Add top-level project documentation scaffold in `README.md` and `docs/architecture.md` aligned to simulator + hardware adapter structure.
+- [ ] T001 Create project directories in `apps/demo/`, `apps/examples/example1/`, `apps/examples/example2/`, `src/cli/`, `core/include/`, `core/src/`, `platform/sim_sdl2/include/`, `platform/sim_sdl2/src/`, `platform/hw_esp32_hub75/include/`, `platform/hw_esp32_hub75/src/`, `tests/unit/`, `tests/parity/`, `scripts/validation/`, `docs/hardware/`, `docs/manual/`, and `docs/validation/`.
+- [ ] T002 Create root build and dependency wiring in `CMakeLists.txt` and `cmake/Dependencies.cmake` for C++17, SDL2, and Catch2.
+- [ ] T003 [P] Configure code formatting in `.clang-format` and `scripts/dev/format.sh`.
+- [ ] T004 [P] Create baseline repository documentation in `README.md` and `docs/architecture.md` covering shared core + adapter model.
 
 ---
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 
-**Purpose**: Implement shared domain primitives and CLI contract surface required by all stories.
+**Purpose**: Implement shared domain entities, validation primitives, and CLI command shell used by all stories.
 
-**CRITICAL**: Complete this phase before starting any user story work.
+**CRITICAL**: No user story work begins until this phase is complete.
 
-- [ ] T005 Implement baseline board profile types and constants in `core/include/board_profile.hpp` and `core/src/board_profile.cpp` using contract references from `specs/001-hub75-cpp-visualizer/contracts/profile-contract.md`.
-- [ ] T006 Implement application source package model in `core/include/application_source_package.hpp` and `core/src/application_source_package.cpp` with validation rules quoted verbatim: `entry_file MUST exist under source_root.` and `build_profile MUST be one of supported v1 target values.`
-- [ ] T007 [P] Implement run session model in `core/include/run_session.hpp` and `core/src/run_session.cpp` with validation rules quoted verbatim: `target MUST align with selected build_profile.` and `ended_at MUST be set when status transitions to terminal state.`
-- [ ] T008 [P] Implement parity result model in `core/include/parity_result.hpp` and `core/src/parity_result.cpp` with validation rules quoted verbatim: `Each reference scenario MUST have an explicit sign-off status.` and `v1 allows self-sign-off by the single operator.`
-- [ ] T009 Implement profile validation service in `core/include/profile_validator.hpp` and `core/src/profile_validator.cpp` with rule quoted verbatim: `Values MUST match baseline panel/controller profile in v1.` and `Any non-matching dimension/configuration MUST be rejected.`
-- [ ] T010 Implement CLI command parsing and dispatch skeleton for `validate-profile`, `run`, and `parity signoff` in `src/cli/main.cpp` and `src/cli/command_dispatch.cpp`.
-- [ ] T011 [P] Implement common diagnostic/error formatting utilities in `core/include/diagnostics.hpp` and `core/src/diagnostics.cpp` to satisfy actionable failure feedback requirements.
-- [ ] T012 Create foundational automated tests in `tests/unit/test_board_profile.cpp`, `tests/unit/test_run_session.cpp`, and `tests/unit/test_parity_result.cpp` for domain-state and validation rules.
+- [ ] T005 Implement `Application Source Package` model in `core/include/application_source_package.hpp` and `core/src/application_source_package.cpp` with validation rules quoted verbatim: `entry_file MUST exist under source_root.` and `build_profile MUST be one of supported v1 target values.`
+- [ ] T006 Implement `Board Profile` model in `core/include/board_profile.hpp` and `core/src/board_profile.cpp` with validation rules quoted verbatim: `Values MUST match baseline panel/controller profile in v1.` and `Any non-matching dimension/configuration MUST be rejected.`
+- [ ] T007 [P] Implement `Run Session` model in `core/include/run_session.hpp` and `core/src/run_session.cpp` with validation rules quoted verbatim: `target MUST align with selected build_profile.` and `ended_at MUST be set when status transitions to terminal state.`
+- [ ] T008 [P] Implement `Parity Result` model in `core/include/parity_result.hpp` and `core/src/parity_result.cpp` with validation rules quoted verbatim: `Each reference scenario MUST have an explicit sign-off status.` and `v1 allows self-sign-off by the single operator.`
+- [ ] T009 [P] Implement `Pull Request Quality Gate` model in `core/include/release_pr_gate.hpp` and `core/src/release_pr_gate.cpp` with validation rules quoted verbatim: `required_gates MUST include all five required CI quality gates.`, `gate_results MUST contain one result for every entry in required_gates.`, `If overall_state is missing or failing, merge_blocked MUST be true.`, and `If overall_state is passing, merge_blocked MUST be false.`
+- [ ] T010 Implement profile validation service in `core/include/profile_validator.hpp` and `core/src/profile_validator.cpp` using baseline references from `specs/001-hub75-cpp-visualizer/contracts/profile-contract.md`.
+- [ ] T011 Implement CLI parser/dispatcher scaffold for `run`, `validate-profile`, and `parity signoff` in `src/cli/main.cpp` and `src/cli/command_dispatch.cpp`.
+- [ ] T012 [P] Implement shared diagnostics utilities in `core/include/diagnostics.hpp` and `core/src/diagnostics.cpp` for actionable error output.
+- [ ] T013 Create foundational tests in `tests/unit/test_application_source_package.cpp`, `tests/unit/test_board_profile.cpp`, `tests/unit/test_run_session.cpp`, `tests/unit/test_parity_result.cpp`, and `tests/unit/test_release_pr_gate.cpp`.
 
-**Checkpoint**: Shared models, profile constraints, and command skeleton are available for story implementation.
+**Checkpoint**: Core entities, constraints, and command shell are ready for story development.
 
 ---
 
 ## Phase 3: User Story 1 - Run C++ Graphics in Simulator (Priority: P1) 🎯 MVP
 
-**Goal**: Accept C++ app input, build and run it in simulator, and deliver two compile-ready simulator example applications.
+**Goal**: Run user-provided C++ code in simulator and validate required example apps compile and run.
 
-**Independent Test**: Load valid C++ app source, run simulator, observe frame updates, and validate both required examples compile and run in simulator.
+**Independent Test**: Run both required example apps in simulator and verify frame updates plus successful compile/run outcomes.
 
 ### Tests for User Story 1
 
-- [ ] T013 [P] [US1] Add simulator run workflow tests in `tests/unit/test_simulator_run_workflow.cpp` covering start, stop, and rerun behavior from `FR-003`.
 - [ ] T014 [P] [US1] Add simulator command contract tests in `tests/unit/test_cli_run_simulator.cpp` for `ledart run --target simulator --source <path> --entry <file> --profile v1-baseline`.
-- [ ] T015 [US1] Add integration test for simulator frame progression in `tests/parity/test_simulator_frame_updates.cpp` validating visible sequence updates during active run.
-- [ ] T016 [US1] Add acceptance validation test for required example applications in `tests/parity/test_examples_compile_and_run_simulator.cpp` ensuring both `apps/examples/example1/` and `apps/examples/example2/` compile and run in simulator as done-gate evidence for `FR-013`.
+- [ ] T015 [P] [US1] Add simulator lifecycle tests in `tests/unit/test_simulator_lifecycle.cpp` for start, stop, and rerun behavior.
+- [ ] T016 [US1] Add simulator integration frame-update test in `tests/parity/test_simulator_frame_updates.cpp` for sequential visual updates.
+- [ ] T017 [US1] Add example acceptance test in `tests/parity/test_examples_compile_and_run_simulator.cpp` validating both `apps/examples/example1/` and `apps/examples/example2/` compile and run in simulator.
 
 ### Implementation for User Story 1
 
-- [ ] T017 [P] [US1] Implement simulator runtime adapter interface in `platform/sim_sdl2/include/simulator_runtime.hpp` and `platform/sim_sdl2/src/simulator_runtime.cpp` for frame submission and render loop control.
-- [ ] T018 [US1] Implement simulator command execution path in `src/cli/run_simulator_command.cpp` integrating source-package loading and build invocation.
-- [ ] T019 [US1] Implement app build-and-run pipeline for simulator in `core/include/build_runner.hpp` and `core/src/build_runner.cpp` using CMake-driven compile/execute flow.
-- [ ] T020 [P] [US1] Create example application 1 in `apps/examples/example1/main.cpp` with documented expected visual behavior in `apps/examples/example1/README.md`.
-- [ ] T021 [P] [US1] Create example application 2 in `apps/examples/example2/main.cpp` with documented expected visual behavior in `apps/examples/example2/README.md`.
-- [ ] T022 [US1] Implement simulator example validation script in `scripts/validation/validate_examples_simulator.sh` that compiles and runs both example applications and returns non-zero on any failure.
-- [ ] T023 [US1] Wire CLI run lifecycle controls (`start`, `stop`, `rerun`) in `src/cli/run_lifecycle.cpp` and `core/src/run_session_manager.cpp`.
+- [ ] T018 [P] [US1] Implement simulator runtime adapter in `platform/sim_sdl2/include/simulator_runtime.hpp` and `platform/sim_sdl2/src/simulator_runtime.cpp`.
+- [ ] T019 [US1] Implement simulator run command flow in `src/cli/run_simulator_command.cpp`.
+- [ ] T020 [US1] Implement shared build-run pipeline in `core/include/build_runner.hpp` and `core/src/build_runner.cpp` for simulator execution.
+- [ ] T021 [P] [US1] Create example application 1 in `apps/examples/example1/main.cpp` and usage notes in `apps/examples/example1/README.md`.
+- [ ] T022 [P] [US1] Create example application 2 in `apps/examples/example2/main.cpp` and usage notes in `apps/examples/example2/README.md`.
+- [ ] T023 [US1] Implement example validation script in `scripts/validation/validate_examples_simulator.sh` to compile/run both examples and fail on any error.
+- [ ] T024 [US1] Implement run lifecycle management in `src/cli/run_lifecycle.cpp` and `core/src/run_session_manager.cpp`.
 
-**Checkpoint**: US1 delivers runnable simulator workflow and the mandatory two example apps validated for compile + run.
+**Checkpoint**: Simulator workflow and required example app done-gate are functional.
 
 ---
 
 ## Phase 4: User Story 2 - Reuse the Same App Code on Hardware (Priority: P2)
 
-**Goal**: Run the same application-level C++ code on baseline hardware and record manual parity sign-off.
+**Goal**: Reuse the same app-level code on baseline hardware with parity sign-off workflow.
 
-**Independent Test**: Take simulator-validated application, build and run on hardware-baseline target, and record parity sign-off for a reference scenario.
+**Independent Test**: Run simulator-validated app on hardware-baseline and record parity sign-off outcome.
 
 ### Tests for User Story 2
 
-- [ ] T024 [P] [US2] Add hardware command contract tests in `tests/unit/test_cli_run_hardware.cpp` for `ledart run --target hardware-baseline --source <path> --entry <file> --profile v1-baseline`.
-- [ ] T025 [US2] Add profile mismatch rejection tests in `tests/unit/test_profile_mismatch_rejection.cpp` verifying non-baseline dimensions/configuration are blocked with actionable messages.
-- [ ] T026 [US2] Add parity sign-off workflow tests in `tests/parity/test_parity_signoff_workflow.cpp` covering explicit accepted/rejected outcomes per scenario.
+- [ ] T025 [P] [US2] Add hardware run command tests in `tests/unit/test_cli_run_hardware.cpp` for `ledart run --target hardware-baseline --source <path> --entry <file> --profile v1-baseline`.
+- [ ] T026 [US2] Add profile mismatch rejection tests in `tests/unit/test_profile_mismatch_rejection.cpp` for blocked non-baseline configuration.
+- [ ] T027 [US2] Add parity sign-off flow tests in `tests/parity/test_parity_signoff_workflow.cpp` for accepted/rejected outcomes.
+- [ ] T028 [US2] Add reference scenario-set contract tests in `tests/parity/test_reference_scenarios_catalog.cpp` validating scenario IDs and sign-off requirements.
 
 ### Implementation for User Story 2
 
-- [ ] T027 [P] [US2] Implement hardware adapter boundary in `platform/hw_esp32_hub75/include/hardware_runtime.hpp` and `platform/hw_esp32_hub75/src/hardware_runtime.cpp` using the shared core API.
-- [ ] T028 [US2] Implement hardware run command path in `src/cli/run_hardware_command.cpp` reusing `core/src/build_runner.cpp` application-level logic.
-- [ ] T029 [US2] Implement `validate-profile` command behavior in `src/cli/validate_profile_command.cpp` with baseline-only enforcement and mismatch diagnostics.
-- [ ] T030 [US2] Implement parity sign-off command behavior in `src/cli/parity_signoff_command.cpp` and persistence in `core/src/parity_store.cpp`.
-- [ ] T031 [US2] Add baseline hardware deployment notes and parity checklist in `docs/hardware/baseline-deployment.md` and `docs/hardware/parity-checklist.md`.
+- [ ] T029 [P] [US2] Implement hardware runtime adapter in `platform/hw_esp32_hub75/include/hardware_runtime.hpp` and `platform/hw_esp32_hub75/src/hardware_runtime.cpp`.
+- [ ] T030 [US2] Implement hardware run command flow in `src/cli/run_hardware_command.cpp` reusing shared build runner.
+- [ ] T031 [US2] Implement `validate-profile` command in `src/cli/validate_profile_command.cpp` with baseline-only enforcement.
+- [ ] T032 [US2] Implement parity sign-off command and persistence in `src/cli/parity_signoff_command.cpp` and `core/src/parity_store.cpp`.
+- [ ] T033 [US2] Create parity scenario catalog in `docs/hardware/parity-reference-scenarios.md` and reviewer checklist in `docs/hardware/parity-checklist.md`.
+- [ ] T034 [US2] Add baseline hardware deployment guide in `docs/hardware/baseline-deployment.md` aligned with `contracts/profile-contract.md`.
 
-**Checkpoint**: US2 enables shared code execution across simulator/hardware and explicit parity sign-off recording.
+**Checkpoint**: Hardware baseline reuse and parity sign-off process are independently validated.
 
 ---
 
 ## Phase 5: User Story 3 - Understand Build/Run Failures Quickly (Priority: P3)
 
-**Goal**: Provide actionable failure diagnostics and onboarding documentation so users can recover from invalid code and complete workflows.
+**Goal**: Provide actionable build/run feedback, complete onboarding docs, and enforce all-PR merge gates.
 
-**Independent Test**: Trigger invalid source/build failures and confirm actionable diagnostics; verify corrected retry succeeds; verify manual enables newcomer onboarding without undocumented steps.
+**Independent Test**: Invalid code shows actionable errors, corrected rerun succeeds, and pull requests remain blocked when any required quality gate is missing or failing.
 
 ### Tests for User Story 3
 
-- [ ] T032 [P] [US3] Add invalid-source failure tests in `tests/unit/test_invalid_source_feedback.cpp` to assert actionable compile diagnostics and no false-success state.
-- [ ] T033 [P] [US3] Add failed-then-fixed retry tests in `tests/unit/test_retry_after_fix.cpp` for recovery path correctness.
-- [ ] T034 [US3] Add CLI stderr contract tests in `tests/unit/test_cli_error_output.cpp` to verify concise actionable reason, target context, and phase context (`build` or `run`).
+- [ ] T035 [P] [US3] Add invalid-source diagnostics tests in `tests/unit/test_invalid_source_feedback.cpp` ensuring no false-success state.
+- [ ] T036 [P] [US3] Add retry-after-fix tests in `tests/unit/test_retry_after_fix.cpp` validating recovery behavior.
+- [ ] T037 [US3] Add CLI stderr contract tests in `tests/unit/test_cli_error_output.cpp` for actionable reason, target context, and phase context.
+- [ ] T038 [US3] Add pull-request quality gate policy tests in `tests/unit/test_release_pr_merge_gate.cpp` for required gate aggregation with `missing`, `failing`, and `passing` outcomes.
 
 ### Implementation for User Story 3
 
-- [ ] T035 [US3] Implement structured error translation layer in `core/src/error_translator.cpp` and public interface in `core/include/error_translator.hpp`.
-- [ ] T036 [US3] Add run-failure reporting integration in `src/cli/command_dispatch.cpp` and `src/cli/run_output_formatter.cpp`.
-- [ ] T037 [US3] Author v1 user manual in `docs/manual/v1-user-manual.md` covering project purpose, simulator usage, and baseline hardware deployment workflow (required by `FR-012`).
-- [ ] T038 [US3] Add onboarding walkthrough using both example applications in `docs/manual/example-workflows.md` with compile/run validation checkpoints.
+- [ ] T039 [US3] Implement error translation layer in `core/include/error_translator.hpp` and `core/src/error_translator.cpp`.
+- [ ] T040 [US3] Implement run-failure output formatting in `src/cli/run_output_formatter.cpp` and integrate in `src/cli/command_dispatch.cpp`.
+- [ ] T041 [US3] Implement pull-request quality gate evaluator in `core/include/release_pr_gate_evaluator.hpp` and `core/src/release_pr_gate_evaluator.cpp`.
+- [ ] T042 [US3] Implement merge-gate check script in `scripts/validation/check_release_pr_gate.sh` enforcing all required CI quality gates for all pull requests.
+- [ ] T043 [US3] Add CI workflows for required quality gates in `.github/workflows/example-validation.yml` and `.github/workflows/ci.yml` publishing gate results for all pull requests.
+- [ ] T044 [US3] Author v1 manual in `docs/manual/v1-user-manual.md` covering project purpose, simulator usage, hardware deployment, and release-gate policy.
+- [ ] T045 [US3] Add onboarding walkthrough in `docs/manual/example-workflows.md` for both required example applications.
 
-**Checkpoint**: US3 provides actionable failure UX and release-ready documentation/manual coverage.
+**Checkpoint**: Failure UX, onboarding docs, and all-PR merge gating are complete.
 
 ---
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-**Purpose**: Finalize release gates, cross-story quality checks, and end-to-end verification.
+**Purpose**: Final end-to-end validation, policy evidence, and release readiness checks.
 
-- [ ] T039 [P] Add release done-gate checker in `scripts/validation/check_release_done_gate.sh` verifying presence of manual plus successful simulator compile/run validation for both examples.
-- [ ] T040 [P] Add CI workflow for build, unit tests, and parity-critical checks in `.github/workflows/ci.yml`.
-- [ ] T041 Run full quickstart validation from `specs/001-hub75-cpp-visualizer/quickstart.md` and record results in `docs/validation/quickstart-validation-report.md`.
-- [ ] T042 Verify docs/spec consistency updates in `README.md`, `docs/architecture.md`, and `docs/manual/v1-user-manual.md` for final release readiness.
+- [ ] T046 [P] Add done-gate aggregate checker in `scripts/validation/check_release_done_gate.sh` validating manual presence and example compile/run success.
+- [ ] T047 [P] Add CI workflow integration and protections documentation in `.github/workflows/ci.yml` and `docs/validation/merge-gate-policy.md`.
+- [ ] T048 Run quickstart verification from `specs/001-hub75-cpp-visualizer/quickstart.md` and record outputs in `docs/validation/quickstart-validation-report.md`.
+- [ ] T049 Capture pull-request gate evidence template and sample record in `docs/validation/pull-request-gate-evidence.md`.
+- [ ] T050 Verify final docs/spec/contract alignment in `README.md`, `docs/architecture.md`, `specs/001-hub75-cpp-visualizer/spec.md`, and `specs/001-hub75-cpp-visualizer/contracts/release-gate-contract.md`.
 
 ---
 
@@ -128,80 +136,81 @@
 
 ### Phase Dependencies
 
-- Setup (Phase 1): no dependencies.
-- Foundational (Phase 2): depends on Setup completion; blocks all user stories.
-- User Stories (Phases 3-5): depend on Foundational completion.
-- Polish (Phase 6): depends on completion of desired user stories.
+- Setup (Phase 1): starts immediately.
+- Foundational (Phase 2): depends on Setup and blocks all user stories.
+- User Stories (Phases 3-5): all depend on Foundational completion.
+- Polish (Phase 6): depends on completion of all user stories.
 
 ### User Story Dependencies
 
-- US1 (P1): starts after Foundational; no dependency on US2/US3.
-- US2 (P2): starts after Foundational; depends on shared models/CLI skeleton only.
-- US3 (P3): starts after Foundational; can proceed independently from US2 once CLI/run paths exist from US1.
+- US1 (P1): independent after Foundational.
+- US2 (P2): depends on shared core plus simulator flow artifacts from US1 for reuse validation.
+- US3 (P3): depends on shared core and CI/policy interfaces; does not block US2 execution.
 
 ### Story Completion Order
 
-1. US1 (MVP simulator path + required example apps)
-2. US2 (hardware reuse + parity sign-off)
-3. US3 (diagnostics + user manual)
+1. US1 (MVP simulator + required example validation)
+2. US2 (hardware reuse + parity workflow)
+3. US3 (diagnostics + all-PR gate + manual)
 
 ---
 
 ## Parallel Opportunities
 
-- Phase 1: `T003` and `T004` parallel after `T001`/`T002` start.
-- Phase 2: `T007`, `T008`, and `T011` parallel after `T005`/`T006`.
-- US1: `T013` + `T014` parallel; `T020` + `T021` parallel.
-- US2: `T024` + `T025` parallel; `T027` can run in parallel with test authoring.
-- US3: `T032` + `T033` + `T034` parallel.
-- Phase 6: `T039` and `T040` parallel.
+- Phase 1: `T003` and `T004` can run in parallel.
+- Phase 2: `T007`, `T008`, `T009`, and `T012` can run in parallel after `T005`/`T006`.
+- US1: `T014` and `T015` can run in parallel; `T021` and `T022` can run in parallel.
+- US2: `T025` and `T026` can run in parallel; `T029` can run parallel with test authoring.
+- US3: `T035`, `T036`, and `T038` can run in parallel.
+- Phase 6: `T046` and `T047` can run in parallel.
 
 ---
 
-## Parallel Example: User Story 1
+## Parallel Example: User Story 3
 
 ```bash
-# Parallel test authoring
-Task: "T013 [US1] tests/unit/test_simulator_run_workflow.cpp"
-Task: "T014 [US1] tests/unit/test_cli_run_simulator.cpp"
+# Parallel test authoring for diagnostics and pull-request quality gate
+Task: "T035 [US3] tests/unit/test_invalid_source_feedback.cpp"
+Task: "T036 [US3] tests/unit/test_retry_after_fix.cpp"
+Task: "T038 [US3] tests/unit/test_release_pr_merge_gate.cpp"
 
-# Parallel example app creation
-Task: "T020 [US1] apps/examples/example1/main.cpp"
-Task: "T021 [US1] apps/examples/example2/main.cpp"
+# Parallel implementation streams
+Task: "T041 [US3] core/src/release_pr_gate_evaluator.cpp"
+Task: "T044 [US3] docs/manual/v1-user-manual.md"
 ```
 
 ---
 
 ## Implementation Strategy
 
-### MVP First (US1 only)
+### MVP First (User Story 1 Only)
 
 1. Complete Phase 1 and Phase 2.
-2. Complete US1 tasks through `T023`.
-3. Validate done gate for required examples (`T016`, `T022`).
-4. Demo simulator workflow.
+2. Complete US1 tasks (`T014`-`T024`).
+3. Validate simulator done-gate via `T017` and `T023`.
+4. Demonstrate core value before expanding scope.
 
 ### Incremental Delivery
 
-1. Deliver US1 for core simulator value.
-2. Add US2 for hardware portability and parity sign-off.
-3. Add US3 for diagnostics and onboarding quality.
-4. Finish with Phase 6 cross-cutting validation and CI gates.
+1. Deliver US1 for simulator workflow + required examples.
+2. Deliver US2 for hardware portability and parity sign-off.
+3. Deliver US3 for diagnostics, all-PR merge-gate enforcement, and documentation.
+4. Run Polish phase for release readiness and evidence capture.
 
-### Team Parallelization
+### Parallel Team Strategy
 
-1. Pair on Foundational phase.
-2. Split by story after Foundational completion:
+1. Team completes Setup and Foundational phases together.
+2. Split by story after Foundational checkpoint:
    - Developer A: US1
    - Developer B: US2
    - Developer C: US3
-3. Rejoin for Phase 6 integration and release checks.
+3. Rejoin for cross-cutting polish and release validation.
 
 ---
 
 ## Notes
 
-- All tasks follow strict checklist format with task ID and file path.
-- `[P]` indicates tasks that can run concurrently in different files.
-- `[US1]`, `[US2]`, `[US3]` provide story traceability.
-- Automated tests are included because `FR-009` requires them.
+- Every task uses strict checklist format with task ID and concrete file path.
+- `[P]` marks tasks that can execute concurrently in separate files.
+- `[US1]`, `[US2]`, `[US3]` labels map work directly to user stories.
+- Constraint-heavy model tasks quote validation rules verbatim from `data-model.md`.
