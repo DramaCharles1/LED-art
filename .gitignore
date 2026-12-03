@@ -1,0 +1,26 @@
+# Build output
+build/
+bin/
+obj/
+out/
+cmake-build-*/
+CMakeUserPresets.json
+
+# Compiled artifacts
+*.o
+*.a
+*.so
+*.dll
+*.exe
+
+# Logs and local environment
+*.log
+.env*
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp

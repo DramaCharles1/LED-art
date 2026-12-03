@@ -13,10 +13,10 @@
 
 **Purpose**: Initialize repository structure, build graph, and base workflow assets.
 
-- [ ] T001 Create project directories in `apps/demo/`, `apps/examples/example1/`, `apps/examples/example2/`, `src/cli/`, `core/include/`, `core/src/`, `platform/sim_sdl2/include/`, `platform/sim_sdl2/src/`, `platform/hw_esp32_hub75/include/`, `platform/hw_esp32_hub75/src/`, `tests/unit/`, `tests/parity/`, `scripts/validation/`, `docs/hardware/`, `docs/manual/`, and `docs/validation/`.
-- [ ] T002 Create root build and dependency wiring in `CMakeLists.txt` and `cmake/Dependencies.cmake` for C++17, SDL2, and Catch2.
-- [ ] T003 [P] Configure code formatting in `.clang-format` and `scripts/dev/format.sh`.
-- [ ] T004 [P] Create baseline repository documentation in `README.md` and `docs/architecture.md` covering shared core + adapter model.
+- [X] T001 Create project directories in `apps/demo/`, `apps/examples/example1/`, `apps/examples/example2/`, `src/cli/`, `core/include/`, `core/src/`, `platform/sim_sdl2/include/`, `platform/sim_sdl2/src/`, `platform/hw_esp32_hub75/include/`, `platform/hw_esp32_hub75/src/`, `tests/unit/`, `tests/parity/`, `scripts/validation/`, `docs/hardware/`, `docs/manual/`, and `docs/validation/`.
+- [X] T002 Create root build and dependency wiring in `CMakeLists.txt` and `cmake/Dependencies.cmake` for C++17, SDL2, and Catch2.
+- [X] T003 [P] Configure code formatting in `.clang-format` and `scripts/dev/format.sh`.
+- [X] T004 [P] Create baseline repository documentation in `README.md` and `docs/architecture.md` covering shared core + adapter model.
 
 ---
 

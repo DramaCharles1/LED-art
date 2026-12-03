@@ -1,0 +1,68 @@
+# Architecture
+
+LED Art uses a single C++17 project with one shared core and two platform adapters. Application
+code depends only on the core, so the same code path compiles for the simulator and the baseline
+hardware target.
+
+```text
+            +------------------------------+
+            |  Application code (C++17)    |
+            |  apps/examples/*, user apps  |
+            +---------------+--------------+
+                            |
+                            v
+            +------------------------------+
+            |  core/  (platform-independent)|
+            |  models, validation, build/run|
+            |  pipeline, diagnostics        |
+            +-------+--------------+-------+
+                    |              |
+          +---------v----+   +-----v--------------+
+          | sim_sdl2     |   | hw_esp32_hub75     |
+          | SDL2 window  |   | ESP32 HUB75 driver |
+          +--------------+   +--------------------+
+```
+
+## Modules
+
+| Module | Path | Responsibility |
+|--------|------|----------------|
+| Core | `core/include`, `core/src` | Domain models (source package, board profile, run session, parity result, PR quality gate), profile validation, build/run pipeline, diagnostics |
+| Simulator adapter | `platform/sim_sdl2` | Frame submission and render loop for the virtual HUB75 panel (SDL2) |
+| Hardware adapter | `platform/hw_esp32_hub75` | Frame output through the ESP32 HUB75 matrix driver for the baseline controller/panel pair |
+| CLI | `src/cli` | `ledart` commands: `run`, `validate-profile`, `parity signoff` |
+
+## Boundaries
+
+- Core contains no SDL2 or ESP32 includes. Platform-specific code lives only in adapters.
+- Adapters are limited to platform integration: drivers, timing backends, and board I/O glue.
+- The v1 scope supports one baseline controller/panel pair, selected through the `v1-baseline`
+  profile. Non-matching dimensions or configuration are rejected.
+
+## Build system
+
+One CMake project builds the shared core, the simulator, the CLI, and the tests on the host. The
+root [CMakeLists.txt](../CMakeLists.txt) adds a component only once it has its own
+`CMakeLists.txt`. Third-party dependencies are declared in
+[cmake/Dependencies.cmake](../cmake/Dependencies.cmake). The ESP32 adapter is built with the
+controller toolchain rather than the host build.
+
+## Testing conventions
+
+- Catch2 unit tests for core logic live in `tests/unit`.
+- Simulator integration and simulator/hardware parity checks live in `tests/parity`. Parity
+  acceptance in v1 is manual reviewer sign-off per reference scenario.
+- Required example applications (`apps/examples/example1`, `apps/examples/example2`) must compile
+  and run in the simulator; this is part of the v1 done-gate.
+
+## Quality gates
+
+Formatting uses `clang-format` (`scripts/dev/format.sh`). Every pull request is blocked from merge
+unless all required CI gates pass: `example-validation`, formatting check, static-analysis check,
+simulator build/test, and controller-board build/test.
+
+## Design references
+
+- [specs/001-hub75-cpp-visualizer/plan.md](../specs/001-hub75-cpp-visualizer/plan.md)
+- [specs/001-hub75-cpp-visualizer/research.md](../specs/001-hub75-cpp-visualizer/research.md)
+- [specs/001-hub75-cpp-visualizer/data-model.md](../specs/001-hub75-cpp-visualizer/data-model.md)

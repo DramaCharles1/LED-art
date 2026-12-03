@@ -1,0 +1,2 @@
+/home/richard/source/repos/LED-art/build-sim/CMakeFiles/edit_cache.dir
+/home/richard/source/repos/LED-art/build-sim/CMakeFiles/rebuild_cache.dir
