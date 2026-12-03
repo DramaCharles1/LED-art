@@ -18,6 +18,10 @@
 - Q: What evidence must a reviewer provide to sign off simulator-versus-hardware parity for each reference scenario? → A: Single-user self-verification only; no additional evidence artifacts are required.
 - Q: What documentation and sample applications are required for v1 onboarding and deployment? → A: Provide a manual describing project purpose, simulator usage, and real-hardware deployment, plus two compile-ready application examples that run in the simulator.
 
+### Session 2026-12-03
+
+- Q: What additional completion gate is required for sample applications in v1? → A: The feature is not done unless required example application code compiles and runs successfully in the simulator.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Run C++ Graphics in Simulator (Priority: P1)
@@ -122,7 +126,8 @@ system reports actionable errors and does not launch a misleading run state.
 - **FR-011**: System MUST prevent users from selecting dimensions/configuration values that do not
   match the v1 baseline panel profile and MUST provide clear corrective feedback.
 - **FR-013**: System MUST provide two distinct compile-ready application code examples that can run in
-  the simulator using documented steps.
+  the simulator using documented steps. A v1 release is not complete unless required example
+  applications are validated by acceptance checks to both compile and run in the simulator.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -153,7 +158,9 @@ system reports actionable errors and does not launch a misleading run state.
 - **SC-006**: 100% of v1 releases include one manual covering project purpose, simulator usage, and
   hardware deployment workflow.
 - **SC-007**: 100% of v1 releases include two documented simulator-compatible example applications
-  that compile successfully in acceptance validation.
+  that compile and run successfully in acceptance validation.
+- **SC-008**: A v1 release is considered done only when the required manual and required simulator
+  example application validations are complete and passing.
 
 ## Assumptions
 
