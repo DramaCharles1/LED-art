@@ -3,7 +3,9 @@
 #include "application_source_package.hpp"
 #include "diagnostics.hpp"
 #include "profile_validator.hpp"
+#include "run_simulator_command.hpp"
 
+#include <charconv>
 #include <map>
 #include <ostream>
 #include <set>
@@ -56,7 +58,7 @@ int dispatch_run(const std::vector<std::string>& args, std::ostream& out, std::o
                  const CommandHandlers& handlers) {
     FlagMap flags;
     const std::string problem =
-        parse_flags(args, 1, {"--target", "--source", "--entry", "--profile"}, {}, flags);
+        parse_flags(args, 1, {"--target", "--source", "--entry", "--profile"}, {"--frames"}, flags);
     if (!problem.empty()) {
         return usage_error(err, problem);
     }
@@ -72,6 +74,14 @@ int dispatch_run(const std::vector<std::string>& args, std::ostream& out, std::o
     options.source = flags["--source"];
     options.entry = flags["--entry"];
     options.profile = flags["--profile"];
+    if (flags.count("--frames") != 0) {
+        const std::string& text = flags["--frames"];
+        const auto [end, ec] =
+            std::from_chars(text.data(), text.data() + text.size(), options.frames);
+        if (ec != std::errc() || end != text.data() + text.size() || options.frames == 0) {
+            return usage_error(err, "--frames MUST be a positive integer. Got '" + text + "'.");
+        }
+    }
 
     std::vector<Diagnostic> diagnostics = validate_profile_id(options.profile).diagnostics;
 
@@ -150,7 +160,10 @@ int dispatch_parity(const std::vector<std::string>& args, std::ostream& out, std
 
 CommandHandlers default_handlers() {
     CommandHandlers handlers;
-    handlers.run = [](const RunOptions& options, std::ostream&, std::ostream& err) {
+    handlers.run = [](const RunOptions& options, std::ostream& out, std::ostream& err) {
+        if (options.target == BuildTarget::Simulator) {
+            return run_simulator_command(options, out, err);
+        }
         return not_implemented(err, "run", to_string(options.target));
     };
     handlers.validate_profile = [](const ValidateProfileOptions& options, std::ostream& out,
@@ -173,7 +186,7 @@ std::string usage_text() {
     return "Usage:\n"
            "  ledart validate-profile --profile v1-baseline\n"
            "  ledart run --target <simulator|hardware-baseline> --source <path> --entry <file>\n"
-           "             --profile v1-baseline\n"
+           "             --profile v1-baseline [--frames <n>]\n"
            "  ledart parity signoff --scenario <id> --sim-run <id> --hw-run <id>\n"
            "             --result <accepted|rejected> [--notes <text>]\n";
 }

@@ -14,10 +14,19 @@ baseline hardware modes.
 
 ### 2) Run simulator
 - Command:
-  `ledart run --target simulator --source <path> --entry <file> --profile v1-baseline`
+  `ledart run --target simulator --source <path> --entry <file> --profile v1-baseline [--frames <n>]`
 - Behavior:
   - Builds and executes source in simulator mode.
   - Displays virtual HUB75 panel in a desktop window.
+  - Runs until the window is closed, Escape is pressed, or SIGINT/SIGTERM is received (session ends
+    `stopped`, exit code `0`). With `--frames <n>` it ends by itself after `n` frames (session
+    ends `completed`).
+  - Set `SDL_VIDEODRIVER=dummy` to run without a display (CI and validation scripts).
+- Application contract:
+  - The entry file includes `ledart_app.hpp` and defines
+    `extern "C" void ledart_app_frame(ledart::Canvas&, std::uint64_t frame)` (required) and
+    `extern "C" void ledart_app_setup(ledart::Canvas&)` (optional).
+  - Only the entry file is compiled (C++17); headers under `--source` are on the include path.
 
 ### 3) Run hardware baseline
 - Command:
@@ -38,6 +47,7 @@ baseline hardware modes.
 - `--profile` MUST be `v1-baseline` in v1.
 - `--source` MUST point to readable local source root.
 - `--entry` MUST resolve under `--source`.
+- `--frames`, when given, MUST be a positive integer.
 
 ## Output Contract
 - Commands emit:

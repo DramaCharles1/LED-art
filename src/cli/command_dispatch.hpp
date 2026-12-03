@@ -3,6 +3,7 @@
 #include "build_target.hpp"
 #include "parity_result.hpp"
 
+#include <cstdint>
 #include <functional>
 #include <iosfwd>
 #include <string>
@@ -14,12 +15,13 @@ inline constexpr int kExitOk = 0;
 inline constexpr int kExitFailure = 1;
 inline constexpr int kExitUsage = 2;
 
-// `ledart run --target <t> --source <path> --entry <file> --profile <id>`
+// `ledart run --target <t> --source <path> --entry <file> --profile <id> [--frames <n>]`
 struct RunOptions {
     BuildTarget target{BuildTarget::Simulator};
     std::string source;
     std::string entry;
     std::string profile;
+    std::uint64_t frames{0}; // 0 = run until stopped
 };
 
 // `ledart validate-profile --profile <id>`
@@ -46,8 +48,8 @@ struct CommandHandlers {
         parity_signoff;
 };
 
-// Handlers that report the command as not implemented, except `validate-profile`, which checks
-// the profile identifier against the v1 baseline.
+// Handlers that run the simulator target and check `validate-profile` against the v1 baseline.
+// Commands without an implementation yet report "not implemented".
 CommandHandlers default_handlers();
 
 std::string usage_text();

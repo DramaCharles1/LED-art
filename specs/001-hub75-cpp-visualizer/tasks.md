@@ -48,20 +48,20 @@
 
 ### Tests for User Story 1
 
-- [ ] T014 [P] [US1] Add simulator command contract tests in `tests/unit/test_cli_run_simulator.cpp` for `ledart run --target simulator --source <path> --entry <file> --profile v1-baseline`.
-- [ ] T015 [P] [US1] Add simulator lifecycle tests in `tests/unit/test_simulator_lifecycle.cpp` for start, stop, and rerun behavior.
-- [ ] T016 [US1] Add simulator integration frame-update test in `tests/parity/test_simulator_frame_updates.cpp` for sequential visual updates.
-- [ ] T017 [US1] Add example acceptance test in `tests/parity/test_examples_compile_and_run_simulator.cpp` validating both `apps/examples/example1/` and `apps/examples/example2/` compile and run in simulator.
+- [X] T014 [P] [US1] Add simulator command contract tests in `tests/unit/test_cli_run_simulator.cpp` for `ledart run --target simulator --source <path> --entry <file> --profile v1-baseline`.
+- [X] T015 [P] [US1] Add simulator lifecycle tests in `tests/unit/test_simulator_lifecycle.cpp` for start, stop, and rerun behavior.
+- [X] T016 [US1] Add simulator integration frame-update test in `tests/parity/test_simulator_frame_updates.cpp` for sequential visual updates.
+- [X] T017 [US1] Add example acceptance test in `tests/parity/test_examples_compile_and_run_simulator.cpp` validating both `apps/examples/example1/` and `apps/examples/example2/` compile and run in simulator.
 
 ### Implementation for User Story 1
 
-- [ ] T018 [P] [US1] Implement simulator runtime adapter in `platform/sim_sdl2/include/simulator_runtime.hpp` and `platform/sim_sdl2/src/simulator_runtime.cpp`.
-- [ ] T019 [US1] Implement simulator run command flow in `src/cli/run_simulator_command.cpp`.
-- [ ] T020 [US1] Implement shared build-run pipeline in `core/include/build_runner.hpp` and `core/src/build_runner.cpp` for simulator execution.
-- [ ] T021 [P] [US1] Create example application 1 in `apps/examples/example1/main.cpp` and usage notes in `apps/examples/example1/README.md`.
-- [ ] T022 [P] [US1] Create example application 2 in `apps/examples/example2/main.cpp` and usage notes in `apps/examples/example2/README.md`.
-- [ ] T023 [US1] Implement example validation script in `scripts/validation/validate_examples_simulator.sh` to compile/run both examples and fail on any error.
-- [ ] T024 [US1] Implement run lifecycle management in `src/cli/run_lifecycle.cpp` and `core/src/run_session_manager.cpp`.
+- [X] T018 [P] [US1] Implement simulator runtime adapter in `platform/sim_sdl2/include/simulator_runtime.hpp` and `platform/sim_sdl2/src/simulator_runtime.cpp`.
+- [X] T019 [US1] Implement simulator run command flow in `src/cli/run_simulator_command.cpp`.
+- [X] T020 [US1] Implement shared build-run pipeline in `core/include/build_runner.hpp` and `core/src/build_runner.cpp` for simulator execution.
+- [X] T021 [P] [US1] Create example application 1 in `apps/examples/example1/main.cpp` and usage notes in `apps/examples/example1/README.md`.
+- [X] T022 [P] [US1] Create example application 2 in `apps/examples/example2/main.cpp` and usage notes in `apps/examples/example2/README.md`.
+- [X] T023 [US1] Implement example validation script in `scripts/validation/validate_examples_simulator.sh` to compile/run both examples and fail on any error.
+- [X] T024 [US1] Implement run lifecycle management in `src/cli/run_lifecycle.cpp` and `core/src/run_session_manager.cpp`.
 
 **Checkpoint**: Simulator workflow and required example app done-gate are functional.
 

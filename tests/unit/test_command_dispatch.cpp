@@ -153,15 +153,16 @@ TEST_CASE("run rejects invalid input before calling the handler", "[cli]") {
     }
 }
 
-TEST_CASE("default run handler reports not implemented with a non-zero exit", "[cli]") {
+TEST_CASE("default run handler reports hardware-baseline as not implemented", "[cli]") {
     test::TempDir dir;
     dir.write("main.cpp");
 
     std::ostringstream out;
     std::ostringstream err;
-    const int code = dispatch({"run", "--target", "simulator", "--source", dir.path().string(),
-                               "--entry", "main.cpp", "--profile", "v1-baseline"},
-                              out, err, default_handlers());
+    const int code =
+        dispatch({"run", "--target", "hardware-baseline", "--source", dir.path().string(),
+                  "--entry", "main.cpp", "--profile", "v1-baseline"},
+                 out, err, default_handlers());
     CHECK(code == kExitFailure);
     CHECK_THAT(err.str(), ContainsSubstring("not implemented"));
 }

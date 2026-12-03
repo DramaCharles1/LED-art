@@ -3,8 +3,9 @@
 Write C++ graphics and animation code once, preview it in a desktop HUB75 simulator, and run the
 same application-level code on a baseline ESP32 + HUB75 LED panel.
 
-> **Status:** v1 is under construction. Phase 1 (repository scaffolding and build wiring) is in
-> place; the simulator, CLI, and hardware adapter are not implemented yet. See
+> **Status:** v1 is under construction. The shared core, CLI shell, and simulator workflow
+> (`ledart run --target simulator`) with both example applications are in place; the hardware
+> adapter, parity sign-off, and CI gates are not implemented yet. See
 > [specs/001-hub75-cpp-visualizer/tasks.md](specs/001-hub75-cpp-visualizer/tasks.md) for progress.
 
 ## How it works
@@ -49,6 +50,25 @@ Configure options:
 
 - `-DLEDART_BUILD_SIMULATOR=OFF` skips the SDL2 simulator (and the SDL2 dependency).
 - `-DLEDART_BUILD_TESTS=OFF` skips the Catch2 tests.
+
+## Run an example in the simulator
+
+```bash
+./build/bin/ledart run --target simulator --source apps/examples/example1 --entry main.cpp --profile v1-baseline
+```
+
+The window closes on Escape, window close, or Ctrl-C. Add `--frames <n>` to stop after `n` frames,
+and set `SDL_VIDEODRIVER=dummy` to run without a display. The compiler comes from `$CXX` or the
+compiler the project was built with. To check both required examples at once:
+
+```bash
+scripts/validation/validate_examples_simulator.sh
+```
+
+An application is one C++17 entry file that includes `ledart_app.hpp` and defines
+`ledart_app_frame` (and optionally `ledart_app_setup`); see
+[apps/examples/example1/](apps/examples/example1/) and
+[apps/examples/example2/](apps/examples/example2/).
 
 ## Formatting
 

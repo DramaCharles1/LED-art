@@ -32,6 +32,22 @@ hardware target.
 | Hardware adapter | `platform/hw_esp32_hub75` | Frame output through the ESP32 HUB75 matrix driver for the baseline controller/panel pair |
 | CLI | `src/cli` | `ledart` commands: `run`, `validate-profile`, `parity signoff` |
 
+## Application API and run pipeline
+
+Applications include `core/include/ledart_app.hpp` and define `ledart_app_frame` (required) and
+`ledart_app_setup` (optional) with C linkage. They draw on a `Canvas` (a 2D RGB pixel buffer sized
+from the board profile) and know nothing about the platform.
+
+The shared pipeline (`BuildRunner` in `core/src/build_runner.cpp`) compiles the entry file into a
+shared library, loads it, and calls the hooks once per frame, handing each finished canvas to a
+`PlatformRuntime` adapter. `RunSessionManager` owns the run lifecycle (`created` -> `building` ->
+`running` -> `completed` | `failed` | `stopped`), allows one active run at a time, and supports
+rerun. The CLI (`src/cli/run_lifecycle.cpp`) wires stop signals to the pipeline.
+
+Simulator simplification (constitution principle I): the SDL2 simulator shows whole frames at full
+8-bit color. It does not emulate HUB75 scan multiplexing, PWM bit-planes, or refresh timing, so
+brightness and flicker can differ from a physical panel.
+
 ## Boundaries
 
 - Core contains no SDL2 or ESP32 includes. Platform-specific code lives only in adapters.
@@ -52,6 +68,8 @@ controller toolchain rather than the host build.
 - Catch2 unit tests for core logic live in `tests/unit`.
 - Simulator integration and simulator/hardware parity checks live in `tests/parity`. Parity
   acceptance in v1 is manual reviewer sign-off per reference scenario.
+- Simulator tests use SDL's dummy video driver (`SDL_VIDEODRIVER=dummy`), so they need no display;
+  pipeline tests use a recording `PlatformRuntime` double.
 - Required example applications (`apps/examples/example1`, `apps/examples/example2`) must compile
   and run in the simulator; this is part of the v1 done-gate.
 
