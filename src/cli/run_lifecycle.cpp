@@ -2,6 +2,7 @@
 
 #include "application_source_package.hpp"
 #include "profile_validator.hpp"
+#include "run_output_formatter.hpp"
 #include "run_session_manager.hpp"
 
 #include <csignal>
@@ -78,7 +79,7 @@ int execute_run(const RunOptions& options, PlatformRuntime& runtime, const Build
 
     session = sessions.current();
     if (session->status == RunStatus::Failed) {
-        err << format_diagnostics(session->diagnostics);
+        err << format_run_failure(session->diagnostics, target);
         out << "Run " << run_id << ": failed.\n";
         return kExitFailure;
     }

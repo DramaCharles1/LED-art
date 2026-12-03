@@ -1,0 +1,30 @@
+# The `example-validation` required gate: both required example applications must compile and run
+# in the simulator. Called by ci.yml (so its result feeds the pull-request merge gate) and runnable
+# on its own from the Actions tab.
+name: example-validation
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  example-validation:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends cmake g++ libsdl2-dev
+
+      - name: Configure and build
+        run: |
+          cmake -S . -B build
+          cmake --build build --parallel
+
+      - name: Compile and run both examples in the simulator
+        run: scripts/validation/validate_examples_simulator.sh build

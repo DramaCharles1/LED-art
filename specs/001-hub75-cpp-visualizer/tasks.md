@@ -101,20 +101,20 @@
 
 ### Tests for User Story 3
 
-- [ ] T035 [P] [US3] Add invalid-source diagnostics tests in `tests/unit/test_invalid_source_feedback.cpp` ensuring no false-success state.
-- [ ] T036 [P] [US3] Add retry-after-fix tests in `tests/unit/test_retry_after_fix.cpp` validating recovery behavior.
-- [ ] T037 [US3] Add CLI stderr contract tests in `tests/unit/test_cli_error_output.cpp` for actionable reason, target context, and phase context.
-- [ ] T038 [US3] Add pull-request quality gate policy tests in `tests/unit/test_release_pr_merge_gate.cpp` for required gate aggregation with `missing`, `failing`, and `passing` outcomes.
+- [X] T035 [P] [US3] Add invalid-source diagnostics tests in `tests/unit/test_invalid_source_feedback.cpp` ensuring no false-success state.
+- [X] T036 [P] [US3] Add retry-after-fix tests in `tests/unit/test_retry_after_fix.cpp` validating recovery behavior.
+- [X] T037 [US3] Add CLI stderr contract tests in `tests/unit/test_cli_error_output.cpp` for actionable reason, target context, and phase context.
+- [X] T038 [US3] Add pull-request quality gate policy tests in `tests/unit/test_release_pr_merge_gate.cpp` for required gate aggregation with `missing`, `failing`, and `passing` outcomes.
 
 ### Implementation for User Story 3
 
-- [ ] T039 [US3] Implement error translation layer in `core/include/error_translator.hpp` and `core/src/error_translator.cpp`.
-- [ ] T040 [US3] Implement run-failure output formatting in `src/cli/run_output_formatter.cpp` and integrate in `src/cli/command_dispatch.cpp`.
-- [ ] T041 [US3] Implement pull-request quality gate evaluator in `core/include/release_pr_gate_evaluator.hpp` and `core/src/release_pr_gate_evaluator.cpp`.
-- [ ] T042 [US3] Implement merge-gate check script in `scripts/validation/check_release_pr_gate.sh` enforcing all required CI quality gates for all pull requests.
-- [ ] T043 [US3] Add CI workflows for required quality gates in `.github/workflows/example-validation.yml` and `.github/workflows/ci.yml` publishing gate results for all pull requests.
-- [ ] T044 [US3] Author v1 manual in `docs/manual/v1-user-manual.md` covering project purpose, simulator usage, hardware deployment, and release-gate policy.
-- [ ] T045 [US3] Add onboarding walkthrough in `docs/manual/example-workflows.md` for both required example applications.
+- [X] T039 [US3] Implement error translation layer in `core/include/error_translator.hpp` and `core/src/error_translator.cpp`.
+- [X] T040 [US3] Implement run-failure output formatting in `src/cli/run_output_formatter.cpp` and integrate in `src/cli/command_dispatch.cpp`.
+- [X] T041 [US3] Implement pull-request quality gate evaluator in `core/include/release_pr_gate_evaluator.hpp` and `core/src/release_pr_gate_evaluator.cpp`.
+- [X] T042 [US3] Implement merge-gate check script in `scripts/validation/check_release_pr_gate.sh` enforcing all required CI quality gates for all pull requests.
+- [X] T043 [US3] Add CI workflows for required quality gates in `.github/workflows/example-validation.yml` and `.github/workflows/ci.yml` publishing gate results for all pull requests.
+- [X] T044 [US3] Author v1 manual in `docs/manual/v1-user-manual.md` covering project purpose, simulator usage, hardware deployment, and release-gate policy.
+- [X] T045 [US3] Add onboarding walkthrough in `docs/manual/example-workflows.md` for both required example applications.
 
 **Checkpoint**: Failure UX, onboarding docs, and all-PR merge gating are complete.
 

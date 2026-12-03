@@ -5,6 +5,7 @@
 #include "parity_signoff_command.hpp"
 #include "profile_validator.hpp"
 #include "run_hardware_command.hpp"
+#include "run_output_formatter.hpp"
 #include "run_simulator_command.hpp"
 #include "validate_profile_command.hpp"
 
@@ -97,12 +98,7 @@ int dispatch_run(const std::vector<std::string>& args, std::ostream& out, std::o
     }
 
     if (has_errors(diagnostics)) {
-        for (Diagnostic& diagnostic : diagnostics) {
-            if (diagnostic.target.empty()) {
-                diagnostic.target = to_string(options.target);
-            }
-        }
-        err << format_diagnostics(diagnostics);
+        err << format_run_failure(diagnostics, to_string(options.target));
         return kExitFailure;
     }
 

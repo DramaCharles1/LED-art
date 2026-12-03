@@ -9,7 +9,7 @@ namespace ledart {
 HardwareRuntime::HardwareRuntime(Hub75Driver& driver) : driver_(driver) {}
 
 HardwareRuntime::~HardwareRuntime() {
-    stop();
+    HardwareRuntime::stop(); // this class's own stop(); a derived class is already destroyed
 }
 
 bool HardwareRuntime::start(const BoardProfile& profile, std::vector<Diagnostic>& diagnostics) {

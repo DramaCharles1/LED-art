@@ -1,0 +1,143 @@
+# Required CI quality gates for every pull request (contracts/release-gate-contract.md).
+#
+# Each gate is one job whose id is the gate name. The `pr-gate` job runs after all of them
+# (even when some fail or are skipped), publishes the per-gate state, and fails unless every gate
+# is passing. Branch protection should require the `pr-gate` check on every protected branch.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  example-validation:
+    uses: ./.github/workflows/example-validation.yml
+
+  formatting-check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install clang-format
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends clang-format
+
+      - name: Check formatting
+        run: scripts/dev/format.sh --check
+
+  static-analysis-check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install cppcheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends cppcheck
+
+      - name: Analyze sources
+        run: |
+          cppcheck --std=c++17 --language=c++ \
+            --enable=warning,performance,portability \
+            --inline-suppr --suppress=missingIncludeSystem \
+            --error-exitcode=1 --quiet \
+            -I core/include -I platform/sim_sdl2/include -I platform/hw_esp32_hub75/include \
+            -I src/cli \
+            core platform src apps
+
+  simulator-build-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends cmake g++ libsdl2-dev
+
+      - name: Configure and build
+        run: |
+          cmake -S . -B build
+          cmake --build build --parallel
+
+      - name: Run tests
+        env:
+          SDL_VIDEODRIVER: dummy
+        run: ctest --test-dir build --output-on-failure
+
+  # Builds and tests everything that does not need a display, the same code the controller
+  # firmware shares with the simulator (core and the hardware runtime). The ESP32 driver and
+  # firmware entry point need the controller toolchain and are not compiled here.
+  controller-board-build-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends cmake g++
+
+      - name: Configure and build without the simulator
+        run: |
+          cmake -S . -B build-controller -DLEDART_BUILD_SIMULATOR=OFF
+          cmake --build build-controller --parallel
+
+      - name: Run tests
+        run: ctest --test-dir build-controller --output-on-failure
+
+  pr-gate:
+    needs:
+      - example-validation
+      - formatting-check
+      - static-analysis-check
+      - simulator-build-test
+      - controller-board-build-test
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      # Results come in through the environment, never interpolated into the script.
+      - name: Evaluate required gates
+        env:
+          PR_ID: ${{ github.event.pull_request.number || github.sha }}
+          RESULT_EXAMPLE_VALIDATION: ${{ needs.example-validation.result }}
+          RESULT_FORMATTING_CHECK: ${{ needs.formatting-check.result }}
+          RESULT_STATIC_ANALYSIS_CHECK: ${{ needs.static-analysis-check.result }}
+          RESULT_SIMULATOR_BUILD_TEST: ${{ needs.simulator-build-test.result }}
+          RESULT_CONTROLLER_BOARD_BUILD_TEST: ${{ needs.controller-board-build-test.result }}
+        run: |
+          state() {
+            case "$1" in
+              success) echo passing ;;
+              skipped | "") echo missing ;;
+              *) echo failing ;;
+            esac
+          }
+          set +e
+          scripts/validation/check_release_pr_gate.sh --pr "${PR_ID}" \
+            "example-validation=$(state "${RESULT_EXAMPLE_VALIDATION}")" \
+            "formatting-check=$(state "${RESULT_FORMATTING_CHECK}")" \
+            "static-analysis-check=$(state "${RESULT_STATIC_ANALYSIS_CHECK}")" \
+            "simulator-build-test=$(state "${RESULT_SIMULATOR_BUILD_TEST}")" \
+            "controller-board-build-test=$(state "${RESULT_CONTROLLER_BOARD_BUILD_TEST}")" \
+            | tee gate-report.txt
+          status="${PIPESTATUS[0]}"
+          {
+            echo '### Pull-request merge gate'
+            echo '```'
+            cat gate-report.txt
+            echo '```'
+          } >> "${GITHUB_STEP_SUMMARY}"
+          exit "${status}"

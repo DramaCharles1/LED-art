@@ -27,10 +27,10 @@ hardware target.
 
 | Module | Path | Responsibility |
 |--------|------|----------------|
-| Core | `core/include`, `core/src` | Domain models (source package, board profile, run session, parity result, PR quality gate), profile validation, build/run pipeline, parity sign-off store and reference scenarios, diagnostics |
+| Core | `core/include`, `core/src` | Domain models (source package, board profile, run session, parity result, PR quality gate), profile validation, build/run pipeline, parity sign-off store and reference scenarios, diagnostics, error translation (`error_translator`: raw compiler/runtime messages to actionable hints), PR merge-gate evaluator (`release_pr_gate_evaluator`) |
 | Simulator adapter | `platform/sim_sdl2` | Frame submission and render loop for the virtual HUB75 panel (SDL2) |
 | Hardware adapter | `platform/hw_esp32_hub75` | `HardwareRuntime` (host-buildable; accepts only the baseline profile) presents frames through a `Hub75Driver`; `Esp32Hub75Driver` and the firmware entry point use the ESP32 HUB75 matrix driver on the baseline controller/panel pair |
-| CLI | `src/cli` | `ledart` commands: `run`, `validate-profile`, `parity signoff` |
+| CLI | `src/cli` | `ledart` commands: `run`, `validate-profile`, `parity signoff`; `run_output_formatter` renders failures to stderr as `error[<phase>] target=<target>: <reason>` plus a `hint:` line |
 
 ## Application API and run pipeline
 
@@ -78,7 +78,10 @@ controller toolchain.
 
 Formatting uses `clang-format` (`scripts/dev/format.sh`). Every pull request is blocked from merge
 unless all required CI gates pass: `example-validation`, formatting check, static-analysis check,
-simulator build/test, and controller-board build/test.
+simulator build/test, and controller-board build/test. `.github/workflows/ci.yml` runs one job per
+gate plus a `pr-gate` job that aggregates them with `scripts/validation/check_release_pr_gate.sh`;
+branch protection requires `pr-gate`. The same rules are implemented and tested in
+`release_pr_gate_evaluator`.
 
 ## Design references
 

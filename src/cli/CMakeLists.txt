@@ -3,6 +3,7 @@ add_library(ledart_cli STATIC
     parity_signoff_command.cpp
     run_hardware_command.cpp
     run_lifecycle.cpp
+    run_output_formatter.cpp
     run_simulator_command.cpp
     validate_profile_command.cpp)
 target_include_directories(ledart_cli PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})

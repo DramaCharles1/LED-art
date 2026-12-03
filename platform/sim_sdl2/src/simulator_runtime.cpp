@@ -19,7 +19,7 @@ SimulatorRuntime::SimulatorRuntime(SimulatorConfig config) : config_(std::move(c
 }
 
 SimulatorRuntime::~SimulatorRuntime() {
-    stop();
+    SimulatorRuntime::stop(); // this class's own stop(); a derived class is already destroyed
 }
 
 bool SimulatorRuntime::start(const BoardProfile& profile, std::vector<Diagnostic>& diagnostics) {

@@ -3,11 +3,13 @@ add_library(ledart_core STATIC
     src/board_profile.cpp
     src/build_runner.cpp
     src/diagnostics.cpp
+    src/error_translator.cpp
     src/parity_result.cpp
     src/parity_store.cpp
     src/profile_validator.cpp
     src/reference_scenarios.cpp
     src/release_pr_gate.cpp
+    src/release_pr_gate_evaluator.cpp
     src/run_session.cpp
     src/run_session_manager.cpp)
 

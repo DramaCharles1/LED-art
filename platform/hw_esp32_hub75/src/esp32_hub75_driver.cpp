@@ -7,7 +7,7 @@
 namespace ledart {
 
 Esp32Hub75Driver::~Esp32Hub75Driver() {
-    end();
+    Esp32Hub75Driver::end(); // this class's own end(); a derived class is already destroyed
 }
 
 bool Esp32Hub75Driver::begin(const BoardProfile& profile, std::vector<Diagnostic>& diagnostics) {
