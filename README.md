@@ -6,7 +6,8 @@ same application-level code on a baseline ESP32 + HUB75 LED panel.
 > **Status:** v1 is under construction. The shared core, CLI, simulator workflow
 > (`ledart run --target simulator`) with both example applications, the hardware runtime and
 > firmware sources, `validate-profile`, parity sign-off (`ledart parity signoff`), actionable
-> build/run error output, the pull-request merge-gate workflows, and the v1 manual are in place.
+> build/run error output, the pull-request merge-gate workflows, the v1 manual, and the validation
+> records ([docs/validation/](docs/validation/)) are in place.
 > The firmware has not yet been run on a physical controller. See
 > [specs/001-hub75-cpp-visualizer/tasks.md](specs/001-hub75-cpp-visualizer/tasks.md) for progress.
 
@@ -68,6 +69,9 @@ compiler the project was built with. To check both required examples at once:
 scripts/validation/validate_examples_simulator.sh
 ```
 
+The v1 done-gate (manual present and both examples compile and run) is
+`scripts/validation/check_release_done_gate.sh`; it is what the `example-validation` CI gate runs.
+
 An application is one C++17 entry file that includes `ledart_app.hpp` and defines
 `ledart_app_frame` (and optionally `ledart_app_setup`); see
 [apps/examples/example1/](apps/examples/example1/) and
@@ -86,5 +90,6 @@ All pull requests must pass the required CI gates before merge: `example-validat
 check, static-analysis check, simulator build/test, and controller-board build/test. The `pr-gate`
 job in [.github/workflows/ci.yml](.github/workflows/ci.yml) combines them; require it in branch
 protection. See
+[docs/validation/merge-gate-policy.md](docs/validation/merge-gate-policy.md),
 [specs/001-hub75-cpp-visualizer/contracts/release-gate-contract.md](specs/001-hub75-cpp-visualizer/contracts/release-gate-contract.md)
 and the [v1 manual](docs/manual/v1-user-manual.md).

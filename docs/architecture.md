@@ -81,7 +81,10 @@ unless all required CI gates pass: `example-validation`, formatting check, stati
 simulator build/test, and controller-board build/test. `.github/workflows/ci.yml` runs one job per
 gate plus a `pr-gate` job that aggregates them with `scripts/validation/check_release_pr_gate.sh`;
 branch protection requires `pr-gate`. The same rules are implemented and tested in
-`release_pr_gate_evaluator`.
+`release_pr_gate_evaluator`. The `example-validation` gate runs
+`scripts/validation/check_release_done_gate.sh` (manual present, both examples compile and run).
+Policy and evidence records are in [validation/merge-gate-policy.md](validation/merge-gate-policy.md)
+and [validation/pull-request-gate-evidence.md](validation/pull-request-gate-evidence.md).
 
 ## Design references
 

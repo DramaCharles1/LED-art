@@ -3,6 +3,7 @@
 # Each gate is one job whose id is the gate name. The `pr-gate` job runs after all of them
 # (even when some fail or are skipped), publishes the per-gate state, and fails unless every gate
 # is passing. Branch protection should require the `pr-gate` check on every protected branch.
+# See docs/validation/merge-gate-policy.md for the policy and how to set up branch protection.
 name: ci
 
 on:
@@ -141,3 +142,12 @@ jobs:
             echo '```'
           } >> "${GITHUB_STEP_SUMMARY}"
           exit "${status}"
+
+      # Keeps the per-gate record as audit evidence (docs/validation/pull-request-gate-evidence.md).
+      - name: Upload gate report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr-gate-report
+          path: gate-report.txt
+          if-no-files-found: ignore

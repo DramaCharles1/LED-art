@@ -109,7 +109,7 @@ it can merge:
 
 | Gate | What it checks |
 |------|----------------|
-| `example-validation` | Both required examples compile and run in the simulator |
+| `example-validation` | The v1 manual is present and both required examples compile and run in the simulator |
 | `formatting-check` | `scripts/dev/format.sh --check` reports no differences |
 | `static-analysis-check` | The static analyzer reports no findings |
 | `simulator-build-test` | The full build and test suite pass with the simulator |

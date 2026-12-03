@@ -124,11 +124,11 @@
 
 **Purpose**: Final end-to-end validation, policy evidence, and release readiness checks.
 
-- [ ] T046 [P] Add done-gate aggregate checker in `scripts/validation/check_release_done_gate.sh` validating manual presence and example compile/run success.
-- [ ] T047 [P] Add CI workflow integration and protections documentation in `.github/workflows/ci.yml` and `docs/validation/merge-gate-policy.md`.
-- [ ] T048 Run quickstart verification from `specs/001-hub75-cpp-visualizer/quickstart.md` and record outputs in `docs/validation/quickstart-validation-report.md`.
-- [ ] T049 Capture pull-request gate evidence template and sample record in `docs/validation/pull-request-gate-evidence.md`.
-- [ ] T050 Verify final docs/spec/contract alignment in `README.md`, `docs/architecture.md`, `specs/001-hub75-cpp-visualizer/spec.md`, and `specs/001-hub75-cpp-visualizer/contracts/release-gate-contract.md`.
+- [X] T046 [P] Add done-gate aggregate checker in `scripts/validation/check_release_done_gate.sh` validating manual presence and example compile/run success.
+- [X] T047 [P] Add CI workflow integration and protections documentation in `.github/workflows/ci.yml` and `docs/validation/merge-gate-policy.md`.
+- [X] T048 Run quickstart verification from `specs/001-hub75-cpp-visualizer/quickstart.md` and record outputs in `docs/validation/quickstart-validation-report.md`.
+- [X] T049 Capture pull-request gate evidence template and sample record in `docs/validation/pull-request-gate-evidence.md`.
+- [X] T050 Verify final docs/spec/contract alignment in `README.md`, `docs/architecture.md`, `specs/001-hub75-cpp-visualizer/spec.md`, and `specs/001-hub75-cpp-visualizer/contracts/release-gate-contract.md`.
 
 ---
 

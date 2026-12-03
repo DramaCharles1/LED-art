@@ -26,5 +26,7 @@ jobs:
           cmake -S . -B build
           cmake --build build --parallel
 
-      - name: Compile and run both examples in the simulator
-        run: scripts/validation/validate_examples_simulator.sh build
+      # Runs validate_examples_simulator.sh (both examples compile and run) and also checks that
+      # the v1 manual is present, so this gate enforces the whole v1 done-gate.
+      - name: Check the v1 done-gate (manual present, both examples compile and run)
+        run: scripts/validation/check_release_done_gate.sh build
