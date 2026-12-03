@@ -8,8 +8,7 @@
 ## 1) Build Example 1
 
 ```bash
-# Replace with project-documented command
-<build-command-for-example-01>
+scripts/validation/validate_example01.sh --phase compile
 ```
 
 Expected outcome:
@@ -18,18 +17,17 @@ Expected outcome:
 ## 2) Run Example 1 in Simulator
 
 ```bash
-# Replace with project-documented command
-<run-command-for-example-01>
+scripts/validation/validate_example01.sh --phase run
+scripts/validation/validate_example01.sh --phase visual-checks
 ```
 
 Expected outcome:
-- Simulator launches and Example 1 displays expected output.
+- Simulator launches and Example 1 passes `content`, `timing`, and `loop` checks.
 
 ## 3) Build Example 2
 
 ```bash
-# Replace with project-documented command
-<build-command-for-example-02>
+scripts/validation/validate_example02.sh --phase compile
 ```
 
 Expected outcome:
@@ -38,27 +36,28 @@ Expected outcome:
 ## 4) Run Example 2 in Simulator
 
 ```bash
-# Replace with project-documented command
-<run-command-for-example-02>
+scripts/validation/validate_example02.sh --phase run
+scripts/validation/validate_example02.sh --phase visual-checks
 ```
 
 Expected outcome:
-- Simulator launches and Example 2 displays expected output.
+- Simulator launches and Example 2 passes `content`, `timing`, and `loop` checks.
 
 ## 5) Record Done-Gate Validation
 
 ```bash
-# Replace with project-documented command
-<record-validation-result-command>
+scripts/validation/validate_done_gate.sh --record --candidate "$BRANCH"
 ```
 
 Expected outcome:
-- Validation run result clearly indicates PASS only if both examples compiled and ran.
+- Validation run result is PASS only if both examples pass compile, run, and all visual checks.
 
 ## 6) Failure Handling
 - If any step fails, capture:
   - example identifier,
   - failed step (`compile` or `run`),
+  - failed visual check category (`content`, `timing`, or `loop`) when applicable,
+  - failed checkpoint name when applicable,
   - actionable failure message.
 - Candidate remains blocked from done status until both examples pass.
 

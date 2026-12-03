@@ -31,11 +31,19 @@
   - `example_id` (string): Linked example identifier.
   - `compile_status` (enum): `passed`, `failed`.
   - `run_status` (enum): `passed`, `failed`.
+  - `content_check_status` (enum): `passed`, `failed`.
+  - `timing_check_status` (enum): `passed`, `failed`.
+  - `loop_check_status` (enum): `passed`, `failed`.
   - `failed_step` (string, nullable): Failing step label if failed.
+  - `failed_check_category` (enum, nullable): `content`, `timing`, `loop`.
+  - `failed_checkpoint` (string, nullable): Named checkpoint that failed validation.
   - `failure_message` (string, nullable): Actionable failure explanation.
 - Validation rules:
   - `run_status` cannot be `passed` if `compile_status` is `failed`.
+  - `run_status` cannot be `passed` unless `content_check_status`, `timing_check_status`, and
+    `loop_check_status` are all `passed`.
   - Any failed status MUST provide actionable `failure_message`.
+  - Failed visual checks MUST set `failed_check_category` and `failed_checkpoint`.
 
 ## Entity: Done Criteria Record
 - Description: A completion checkpoint tied to a candidate change.

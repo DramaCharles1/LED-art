@@ -17,15 +17,21 @@ example applications compiling and running in the simulator.
 ## Required Checks Per Example
 1. Compile check: build succeeds.
 2. Run check: simulator starts and example shows expected behavior summary.
+3. Content check: documented checkpoints match expected visual patterns/colors.
+4. Timing check: checkpoint timing remains within documented tolerance.
+5. Loop check: loop repeats correctly with no freeze, premature stop, or unintended sequence drift.
 
 ## Pass/Fail Contract
-- Overall validation result is `PASS` only if both examples pass compile and run checks.
+- Overall validation result is `PASS` only if both examples pass compile, run, content, timing, and
+  loop checks.
 - Overall validation result is `FAIL` if any example fails any required check.
 
 ## Failure Reporting Contract
 For each failed example, output MUST include:
 - example identifier,
 - failed step (`compile` or `run`),
+- failed visual category (`content`, `timing`, or `loop`) when applicable,
+- failed checkpoint name when applicable,
 - actionable failure message.
 
 ## Done Eligibility Contract

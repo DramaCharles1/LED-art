@@ -8,6 +8,12 @@
 
 **Input**: User description: "It must be possible to compile and run the 2 example applications in the simulator. This should be tested before the application is considered done."
 
+## Clarifications
+
+### Session 2026-12-03
+
+- Q: How is "expected visual output" evaluated for each example app? → A: Each example app MUST pass explicit content, timing, and loop behavior checks: (1) content checkpoints match documented expected patterns/colors at defined checkpoints, (2) observed checkpoint timing stays within documented tolerance, and (3) loop behavior repeats correctly without freeze, premature stop, or unintended frame sequence changes.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Run Example App 1 in Simulator (Priority: P1)
@@ -18,14 +24,15 @@ I can verify the baseline simulator workflow works end-to-end.
 **Why this priority**: If the first example cannot run, core onboarding and confidence are blocked.
 
 **Independent Test**: Can be fully tested by running the documented build and run flow for Example 1
-and confirming the simulator starts and displays expected visual output.
+and confirming the simulator starts and passes documented content, timing, and loop checks.
 
 **Acceptance Scenarios**:
 
 1. **Given** a fresh checkout with prerequisites installed, **When** the user follows the documented
    steps for Example 1, **Then** the example builds successfully.
 2. **Given** Example 1 is built, **When** the user launches it in the simulator, **Then** expected
-   visual output appears without manual code changes.
+  visual output is accepted only when all documented content, timing, and loop checks pass without
+  manual code changes.
 
 ---
 
@@ -43,7 +50,8 @@ confirming successful simulator execution.
 **Acceptance Scenarios**:
 
 1. **Given** prerequisites are met, **When** the user follows documented steps for Example 2,
-   **Then** the example builds successfully and runs in the simulator.
+  **Then** the example builds successfully and runs in the simulator with all documented content,
+  timing, and loop checks passing.
 
 ---
 
@@ -70,6 +78,9 @@ confirming both examples pass before release or merge approval.
 - What happens when Example 2 requires stale or missing assets?
 - How does validation behave when one example passes and the other fails?
 - What happens when simulator runtime changes introduce behavior drift in example output?
+- What happens when content checkpoints mismatch documented expected patterns/colors?
+- What happens when checkpoint timing exceeds documented tolerance?
+- What happens when loop behavior freezes, stops early, or diverges from documented sequence?
 
 ## Requirements *(mandatory)*
 
@@ -86,6 +97,10 @@ confirming both examples pass before release or merge approval.
   during validation.
 - **FR-007**: System MUST ensure done validation is repeatable and uses the same documented commands
   or steps across runs.
+- **FR-008**: System MUST define explicit pass/fail rules for expected visual output per example app,
+  covering content checkpoints, timing tolerance, and loop behavior.
+- **FR-009**: System MUST record which visual output check failed (`content`, `timing`, or `loop`)
+  when an example app fails validation.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -107,6 +122,9 @@ confirming both examples pass before release or merge approval.
   steps without ad-hoc corrections.
 - **SC-004**: 100% of failed validation runs provide actionable feedback identifying which example and
   which step failed.
+- **SC-005**: 100% of completion validations require both example apps to pass all three visual
+  output check categories (`content`, `timing`, and `loop`).
+- **SC-006**: 100% of failed visual validations identify the failing category and failed checkpoint.
 
 ## Assumptions
 

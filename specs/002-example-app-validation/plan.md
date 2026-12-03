@@ -1,6 +1,6 @@
 # Implementation Plan: Example App Validation
 
-**Branch**: `002-example-app-validation` | **Date**: 2026-12-02 | **Spec**: `specs/002-example-app-validation/spec.md`
+**Branch**: `002-example-app-validation` | **Date**: 2026-12-03 | **Spec**: `specs/002-example-app-validation/spec.md`
 
 **Input**: Feature specification from `specs/002-example-app-validation/spec.md`
 
@@ -9,8 +9,8 @@
 ## Summary
 
 Define and validate a done-gate workflow requiring two example applications to compile and run in
-the simulator before completion is accepted. Deliver clear documentation and repeatable validation
-steps that produce explicit pass/fail outcomes per example.
+the simulator before completion is accepted. Include explicit pass/fail checks for visual output
+content, timing tolerance, and loop behavior for each example, plus actionable failure reporting.
 
 ## Technical Context
 
@@ -27,7 +27,8 @@ for validation execution and reporting
 
 **Storage**: File-based artifacts only (example source, docs, run logs, validation records)
 
-**Testing**: Repeatable simulator compile/run validation for two examples; done-gate pass/fail checks
+**Testing**: Repeatable simulator compile/run validation for two examples; explicit visual-output
+category checks (`content`, `timing`, `loop`); done-gate pass/fail checks
 
 **Target Platform**: Linux desktop simulator environment used by project contributors
 
@@ -37,7 +38,7 @@ for validation execution and reporting
 runs following documented steps
 
 **Constraints**: Exactly two maintained examples; no manual source edits required during validation;
-actionable failure reporting is required
+actionable failure reporting is required; each example must pass content, timing, and loop checks
 
 **Scale/Scope**: Single-operator workflow for v1 done validation across two simulator examples
 
@@ -50,7 +51,8 @@ Pre-Phase-0 Gate Review (PASS):
   it strengthens simulator example validation confidence ahead of broader parity checks.
 - Principle II (C++-Driven Creative Iteration): Ensures C++ example applications remain runnable in
   simulator workflow.
-- Principle III (Testing Is Non-Negotiable): Introduces explicit done-gate checks for two examples.
+- Principle III (Testing Is Non-Negotiable): Introduces explicit done-gate checks for two examples,
+  including visual check categories that are objectively pass/fail.
 - Principle IV (Documentation as Product Surface): Requires documented compile/run steps and failure
   handling guidance.
 - Principle V (Maintainable Engineering Quality): Uses repeatable validation criteria and consistent
