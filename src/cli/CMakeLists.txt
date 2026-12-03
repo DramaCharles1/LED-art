@@ -1,9 +1,12 @@
 add_library(ledart_cli STATIC
     command_dispatch.cpp
+    parity_signoff_command.cpp
+    run_hardware_command.cpp
     run_lifecycle.cpp
-    run_simulator_command.cpp)
+    run_simulator_command.cpp
+    validate_profile_command.cpp)
 target_include_directories(ledart_cli PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
-target_link_libraries(ledart_cli PUBLIC ledart::core)
+target_link_libraries(ledart_cli PUBLIC ledart::core ledart::hw_esp32_hub75)
 if(TARGET ledart::sim_sdl2)
     target_link_libraries(ledart_cli PUBLIC ledart::sim_sdl2)
     target_compile_definitions(ledart_cli PRIVATE LEDART_HAS_SIMULATOR)

@@ -48,8 +48,8 @@ struct CommandHandlers {
         parity_signoff;
 };
 
-// Handlers that run the simulator target and check `validate-profile` against the v1 baseline.
-// Commands without an implementation yet report "not implemented".
+// The production handlers: `run` for both targets, `validate-profile` against the v1 baseline,
+// and `parity signoff`. A handler left empty reports "not implemented".
 CommandHandlers default_handlers();
 
 std::string usage_text();

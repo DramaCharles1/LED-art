@@ -24,9 +24,9 @@ if(LEDART_BUILD_TESTS)
 endif()
 
 # Each component contributes its own CMakeLists.txt as later tasks add sources.
-# The ESP32 hardware adapter (platform/hw_esp32_hub75) is built with the controller
-# toolchain, not the host build, so it is intentionally not added here.
-foreach(component core platform/sim_sdl2 src/cli tests)
+# From the ESP32 hardware adapter (platform/hw_esp32_hub75) the host build compiles only the
+# toolchain-independent runtime; the ESP32 driver and firmware entry need the controller toolchain.
+foreach(component core platform/sim_sdl2 platform/hw_esp32_hub75 src/cli tests)
     if(EXISTS "${CMAKE_SOURCE_DIR}/${component}/CMakeLists.txt")
         add_subdirectory(${component})
     endif()

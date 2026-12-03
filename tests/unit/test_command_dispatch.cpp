@@ -153,18 +153,19 @@ TEST_CASE("run rejects invalid input before calling the handler", "[cli]") {
     }
 }
 
-TEST_CASE("default run handler reports hardware-baseline as not implemented", "[cli]") {
+TEST_CASE("default run handler routes hardware-baseline to the hardware command", "[cli]") {
     test::TempDir dir;
-    dir.write("main.cpp");
+    dir.write("main.cpp", test::kCounterApp);
 
     std::ostringstream out;
     std::ostringstream err;
     const int code =
         dispatch({"run", "--target", "hardware-baseline", "--source", dir.path().string(),
-                  "--entry", "main.cpp", "--profile", "v1-baseline"},
+                  "--entry", "main.cpp", "--profile", "v1-baseline", "--frames", "2"},
                  out, err, default_handlers());
     CHECK(code == kExitFailure);
-    CHECK_THAT(err.str(), ContainsSubstring("not implemented"));
+    CHECK_THAT(err.str(), ContainsSubstring("target=hardware-baseline"));
+    CHECK_THAT(err.str(), !ContainsSubstring("not implemented"));
 }
 
 TEST_CASE("parity signoff parses options", "[cli]") {

@@ -118,9 +118,10 @@ TEST_CASE("run for hardware-baseline is not handled by the simulator command", "
     test::TempDir dir;
     dir.write("main.cpp", test::kCounterApp);
 
-    std::vector<std::string> args = run_args(dir);
+    std::vector<std::string> args = run_args(dir, {"--frames", "2"});
     args[2] = "hardware-baseline";
     const Result result = invoke_default(args);
     CHECK(result.exit_code == kExitFailure);
-    CHECK_THAT(result.err, ContainsSubstring("not implemented"));
+    CHECK_THAT(result.err, ContainsSubstring("target=hardware-baseline"));
+    CHECK_THAT(result.err, !ContainsSubstring("target=simulator"));
 }

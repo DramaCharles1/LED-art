@@ -27,9 +27,9 @@ hardware target.
 
 | Module | Path | Responsibility |
 |--------|------|----------------|
-| Core | `core/include`, `core/src` | Domain models (source package, board profile, run session, parity result, PR quality gate), profile validation, build/run pipeline, diagnostics |
+| Core | `core/include`, `core/src` | Domain models (source package, board profile, run session, parity result, PR quality gate), profile validation, build/run pipeline, parity sign-off store and reference scenarios, diagnostics |
 | Simulator adapter | `platform/sim_sdl2` | Frame submission and render loop for the virtual HUB75 panel (SDL2) |
-| Hardware adapter | `platform/hw_esp32_hub75` | Frame output through the ESP32 HUB75 matrix driver for the baseline controller/panel pair |
+| Hardware adapter | `platform/hw_esp32_hub75` | `HardwareRuntime` (host-buildable; accepts only the baseline profile) presents frames through a `Hub75Driver`; `Esp32Hub75Driver` and the firmware entry point use the ESP32 HUB75 matrix driver on the baseline controller/panel pair |
 | CLI | `src/cli` | `ledart` commands: `run`, `validate-profile`, `parity signoff` |
 
 ## Application API and run pipeline
@@ -60,8 +60,9 @@ brightness and flicker can differ from a physical panel.
 One CMake project builds the shared core, the simulator, the CLI, and the tests on the host. The
 root [CMakeLists.txt](../CMakeLists.txt) adds a component only once it has its own
 `CMakeLists.txt`. Third-party dependencies are declared in
-[cmake/Dependencies.cmake](../cmake/Dependencies.cmake). The ESP32 adapter is built with the
-controller toolchain rather than the host build.
+[cmake/Dependencies.cmake](../cmake/Dependencies.cmake). From the ESP32 adapter the host build
+compiles only `HardwareRuntime`; the ESP32 driver and firmware entry point are built with the
+controller toolchain.
 
 ## Testing conventions
 

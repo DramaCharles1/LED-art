@@ -3,9 +3,11 @@
 Write C++ graphics and animation code once, preview it in a desktop HUB75 simulator, and run the
 same application-level code on a baseline ESP32 + HUB75 LED panel.
 
-> **Status:** v1 is under construction. The shared core, CLI shell, and simulator workflow
-> (`ledart run --target simulator`) with both example applications are in place; the hardware
-> adapter, parity sign-off, and CI gates are not implemented yet. See
+> **Status:** v1 is under construction. The shared core, CLI, simulator workflow
+> (`ledart run --target simulator`) with both example applications, the hardware runtime and
+> firmware sources, `validate-profile`, and parity sign-off (`ledart parity signoff`) are in
+> place. The firmware has not yet been run on a physical controller, and the CI gates are not
+> implemented yet. See
 > [specs/001-hub75-cpp-visualizer/tasks.md](specs/001-hub75-cpp-visualizer/tasks.md) for progress.
 
 ## How it works
@@ -13,7 +15,8 @@ same application-level code on a baseline ESP32 + HUB75 LED panel.
 Application code targets a small shared core API. Two platform adapters supply the display:
 
 - **Simulator** (`platform/sim_sdl2`): renders a virtual HUB75 panel in an SDL2 window on Linux.
-- **Hardware** (`platform/hw_esp32_hub75`): drives the baseline controller and HUB75 panel.
+- **Hardware** (`platform/hw_esp32_hub75`): drives the baseline controller and HUB75 panel; see
+  [docs/hardware/baseline-deployment.md](docs/hardware/baseline-deployment.md).
 
 See [docs/architecture.md](docs/architecture.md) for the module layout and boundaries.
 

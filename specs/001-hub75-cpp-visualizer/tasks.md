@@ -75,19 +75,19 @@
 
 ### Tests for User Story 2
 
-- [ ] T025 [P] [US2] Add hardware run command tests in `tests/unit/test_cli_run_hardware.cpp` for `ledart run --target hardware-baseline --source <path> --entry <file> --profile v1-baseline`.
-- [ ] T026 [US2] Add profile mismatch rejection tests in `tests/unit/test_profile_mismatch_rejection.cpp` for blocked non-baseline configuration.
-- [ ] T027 [US2] Add parity sign-off flow tests in `tests/parity/test_parity_signoff_workflow.cpp` for accepted/rejected outcomes.
-- [ ] T028 [US2] Add reference scenario-set contract tests in `tests/parity/test_reference_scenarios_catalog.cpp` validating scenario IDs and sign-off requirements.
+- [X] T025 [P] [US2] Add hardware run command tests in `tests/unit/test_cli_run_hardware.cpp` for `ledart run --target hardware-baseline --source <path> --entry <file> --profile v1-baseline`.
+- [X] T026 [US2] Add profile mismatch rejection tests in `tests/unit/test_profile_mismatch_rejection.cpp` for blocked non-baseline configuration.
+- [X] T027 [US2] Add parity sign-off flow tests in `tests/parity/test_parity_signoff_workflow.cpp` for accepted/rejected outcomes.
+- [X] T028 [US2] Add reference scenario-set contract tests in `tests/parity/test_reference_scenarios_catalog.cpp` validating scenario IDs and sign-off requirements.
 
 ### Implementation for User Story 2
 
-- [ ] T029 [P] [US2] Implement hardware runtime adapter in `platform/hw_esp32_hub75/include/hardware_runtime.hpp` and `platform/hw_esp32_hub75/src/hardware_runtime.cpp`.
-- [ ] T030 [US2] Implement hardware run command flow in `src/cli/run_hardware_command.cpp` reusing shared build runner.
-- [ ] T031 [US2] Implement `validate-profile` command in `src/cli/validate_profile_command.cpp` with baseline-only enforcement.
-- [ ] T032 [US2] Implement parity sign-off command and persistence in `src/cli/parity_signoff_command.cpp` and `core/src/parity_store.cpp`.
-- [ ] T033 [US2] Create parity scenario catalog in `docs/hardware/parity-reference-scenarios.md` and reviewer checklist in `docs/hardware/parity-checklist.md`.
-- [ ] T034 [US2] Add baseline hardware deployment guide in `docs/hardware/baseline-deployment.md` aligned with `contracts/profile-contract.md`.
+- [X] T029 [P] [US2] Implement hardware runtime adapter in `platform/hw_esp32_hub75/include/hardware_runtime.hpp` and `platform/hw_esp32_hub75/src/hardware_runtime.cpp`.
+- [X] T030 [US2] Implement hardware run command flow in `src/cli/run_hardware_command.cpp` reusing shared build runner.
+- [X] T031 [US2] Implement `validate-profile` command in `src/cli/validate_profile_command.cpp` with baseline-only enforcement.
+- [X] T032 [US2] Implement parity sign-off command and persistence in `src/cli/parity_signoff_command.cpp` and `core/src/parity_store.cpp`.
+- [X] T033 [US2] Create parity scenario catalog in `docs/hardware/parity-reference-scenarios.md` and reviewer checklist in `docs/hardware/parity-checklist.md`.
+- [X] T034 [US2] Add baseline hardware deployment guide in `docs/hardware/baseline-deployment.md` aligned with `contracts/profile-contract.md`.
 
 **Checkpoint**: Hardware baseline reuse and parity sign-off process are independently validated.
 

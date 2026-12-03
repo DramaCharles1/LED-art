@@ -1,5 +1,6 @@
 #pragma once
 
+#include "hub75_driver.hpp"
 #include "platform_runtime.hpp"
 
 #include <atomic>
@@ -65,6 +66,36 @@ public:
     int stops{0};
     int width{0};
     int height{0};
+    std::vector<std::uint64_t> checksums;
+};
+
+// Hub75Driver double that records what the hardware runtime pushes to the panel.
+class RecordingHub75Driver : public Hub75Driver {
+public:
+    bool begin(const BoardProfile& profile, std::vector<Diagnostic>& diagnostics) override {
+        if (fail_begin) {
+            diagnostics.push_back(make_error("run", "panel not responding"));
+            return false;
+        }
+        ++begins;
+        begun_profile = profile;
+        return true;
+    }
+
+    void show(const Canvas& canvas) override {
+        width = canvas.width();
+        height = canvas.height();
+        checksums.push_back(checksum(canvas));
+    }
+
+    void end() override { ++ends; }
+
+    bool fail_begin{false};
+    int begins{0};
+    int ends{0};
+    int width{0};
+    int height{0};
+    BoardProfile begun_profile;
     std::vector<std::uint64_t> checksums;
 };
 

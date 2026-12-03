@@ -58,6 +58,11 @@ Expected outcome:
 - Same app logic executes on baseline controller.
 - Connected HUB75 panel shows expected visual behavior.
 
+Note: a `ledart` binary built on the host has no link to a controller. The command builds the
+application and checks the profile, then reports that no controller is reachable. Run the
+application on the controller by building the firmware described in
+`docs/hardware/baseline-deployment.md`.
+
 ## 6) Record parity sign-off
 
 ```bash
@@ -65,7 +70,9 @@ Expected outcome:
 ```
 
 Expected outcome:
-- Parity result is recorded for the reference scenario.
+- Parity result is recorded for the reference scenario (stored in `.ledart/parity-results.tsv`,
+  or the file named by `LEDART_PARITY_STORE`).
+- Scenario IDs are listed in `docs/hardware/parity-reference-scenarios.md`.
 
 ## 7) Validate pull-request merge gate
 

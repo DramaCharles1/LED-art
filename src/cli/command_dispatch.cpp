@@ -2,8 +2,11 @@
 
 #include "application_source_package.hpp"
 #include "diagnostics.hpp"
+#include "parity_signoff_command.hpp"
 #include "profile_validator.hpp"
+#include "run_hardware_command.hpp"
 #include "run_simulator_command.hpp"
+#include "validate_profile_command.hpp"
 
 #include <charconv>
 #include <map>
@@ -164,20 +167,12 @@ CommandHandlers default_handlers() {
         if (options.target == BuildTarget::Simulator) {
             return run_simulator_command(options, out, err);
         }
-        return not_implemented(err, "run", to_string(options.target));
+        return run_hardware_command(options, out, err);
     };
-    handlers.validate_profile = [](const ValidateProfileOptions& options, std::ostream& out,
-                                   std::ostream& err) {
-        const ProfileValidationResult result = validate_profile_id(options.profile);
-        if (!result.valid()) {
-            err << format_diagnostics(result.diagnostics);
-            return kExitFailure;
-        }
-        out << "Profile '" << options.profile << "' matches the v1 baseline.\n";
-        return kExitOk;
-    };
-    handlers.parity_signoff = [](const ParitySignoffOptions&, std::ostream&, std::ostream& err) {
-        return not_implemented(err, "parity signoff");
+    handlers.validate_profile = validate_profile_command;
+    handlers.parity_signoff = [](const ParitySignoffOptions& options, std::ostream& out,
+                                 std::ostream& err) {
+        return parity_signoff_command(options, out, err);
     };
     return handlers;
 }
