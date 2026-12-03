@@ -26,15 +26,15 @@
 
 **CRITICAL**: No user story work begins until this phase is complete.
 
-- [ ] T005 Implement `Application Source Package` model in `core/include/application_source_package.hpp` and `core/src/application_source_package.cpp` with validation rules quoted verbatim: `entry_file MUST exist under source_root.` and `build_profile MUST be one of supported v1 target values.`
-- [ ] T006 Implement `Board Profile` model in `core/include/board_profile.hpp` and `core/src/board_profile.cpp` with validation rules quoted verbatim: `Values MUST match baseline panel/controller profile in v1.` and `Any non-matching dimension/configuration MUST be rejected.`
-- [ ] T007 [P] Implement `Run Session` model in `core/include/run_session.hpp` and `core/src/run_session.cpp` with validation rules quoted verbatim: `target MUST align with selected build_profile.` and `ended_at MUST be set when status transitions to terminal state.`
-- [ ] T008 [P] Implement `Parity Result` model in `core/include/parity_result.hpp` and `core/src/parity_result.cpp` with validation rules quoted verbatim: `Each reference scenario MUST have an explicit sign-off status.` and `v1 allows self-sign-off by the single operator.`
-- [ ] T009 [P] Implement `Pull Request Quality Gate` model in `core/include/release_pr_gate.hpp` and `core/src/release_pr_gate.cpp` with validation rules quoted verbatim: `required_gates MUST include all five required CI quality gates.`, `gate_results MUST contain one result for every entry in required_gates.`, `If overall_state is missing or failing, merge_blocked MUST be true.`, and `If overall_state is passing, merge_blocked MUST be false.`
-- [ ] T010 Implement profile validation service in `core/include/profile_validator.hpp` and `core/src/profile_validator.cpp` using baseline references from `specs/001-hub75-cpp-visualizer/contracts/profile-contract.md`.
-- [ ] T011 Implement CLI parser/dispatcher scaffold for `run`, `validate-profile`, and `parity signoff` in `src/cli/main.cpp` and `src/cli/command_dispatch.cpp`.
-- [ ] T012 [P] Implement shared diagnostics utilities in `core/include/diagnostics.hpp` and `core/src/diagnostics.cpp` for actionable error output.
-- [ ] T013 Create foundational tests in `tests/unit/test_application_source_package.cpp`, `tests/unit/test_board_profile.cpp`, `tests/unit/test_run_session.cpp`, `tests/unit/test_parity_result.cpp`, and `tests/unit/test_release_pr_gate.cpp`.
+- [X] T005 Implement `Application Source Package` model in `core/include/application_source_package.hpp` and `core/src/application_source_package.cpp` with validation rules quoted verbatim: `entry_file MUST exist under source_root.` and `build_profile MUST be one of supported v1 target values.`
+- [X] T006 Implement `Board Profile` model in `core/include/board_profile.hpp` and `core/src/board_profile.cpp` with validation rules quoted verbatim: `Values MUST match baseline panel/controller profile in v1.` and `Any non-matching dimension/configuration MUST be rejected.`
+- [X] T007 [P] Implement `Run Session` model in `core/include/run_session.hpp` and `core/src/run_session.cpp` with validation rules quoted verbatim: `target MUST align with selected build_profile.` and `ended_at MUST be set when status transitions to terminal state.`
+- [X] T008 [P] Implement `Parity Result` model in `core/include/parity_result.hpp` and `core/src/parity_result.cpp` with validation rules quoted verbatim: `Each reference scenario MUST have an explicit sign-off status.` and `v1 allows self-sign-off by the single operator.`
+- [X] T009 [P] Implement `Pull Request Quality Gate` model in `core/include/release_pr_gate.hpp` and `core/src/release_pr_gate.cpp` with validation rules quoted verbatim: `required_gates MUST include all five required CI quality gates.`, `gate_results MUST contain one result for every entry in required_gates.`, `If overall_state is missing or failing, merge_blocked MUST be true.`, and `If overall_state is passing, merge_blocked MUST be false.`
+- [X] T010 Implement profile validation service in `core/include/profile_validator.hpp` and `core/src/profile_validator.cpp` using baseline references from `specs/001-hub75-cpp-visualizer/contracts/profile-contract.md`.
+- [X] T011 Implement CLI parser/dispatcher scaffold for `run`, `validate-profile`, and `parity signoff` in `src/cli/main.cpp` and `src/cli/command_dispatch.cpp`.
+- [X] T012 [P] Implement shared diagnostics utilities in `core/include/diagnostics.hpp` and `core/src/diagnostics.cpp` for actionable error output.
+- [X] T013 Create foundational tests in `tests/unit/test_application_source_package.cpp`, `tests/unit/test_board_profile.cpp`, `tests/unit/test_run_session.cpp`, `tests/unit/test_parity_result.cpp`, and `tests/unit/test_release_pr_gate.cpp`.
 
 **Checkpoint**: Core entities, constraints, and command shell are ready for story development.
 

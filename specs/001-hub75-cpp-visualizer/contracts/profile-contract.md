@@ -18,6 +18,14 @@ Define the v1 baseline panel/controller profile contract used by simulator and h
 - `chain_length` (integer)
 - `scan_mode` (string)
 
+## Baseline Profile Values
+- `width_px`: `64`
+- `height_px`: `32`
+- `chain_length`: `1`
+- `scan_mode`: `1/16`
+- These dimension values are the implemented defaults (`core/src/board_profile.cpp`) and MUST be
+  confirmed against the referenced panel before hardware sign-off.
+
 ## Validation Rules
 - `controller_model_ref` MUST equal the baseline controller reference.
 - `panel_model_ref` MUST equal the baseline panel reference.
