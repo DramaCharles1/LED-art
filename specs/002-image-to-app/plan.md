@@ -61,10 +61,14 @@ Pre-Phase-0 Gate Review (PASS):
   planning; every generated project ships a README; v1 manual must gain a generation chapter.
 - Principle V (Maintainable Engineering Quality): Generator logic isolated in a dedicated host-only
   library module; deterministic output; formatting/static-analysis CI gates apply.
-- Third-party dependency constraint: stb single-header libraries selected with documented
-  justification, maintenance assessment, and target-compatibility notes (host-only usage).
+- Third-party dependency constraint (spec FR-013): stb single-header libraries selected with
+  documented justification, maintenance assessment, and target-compatibility notes (host-only
+  usage).
 
 Post-Phase-1 Design Re-Check (PASS):
+- Spec FR-013 satisfied: research.md Decision 1 now records all three required dependency
+  documentation elements (justification, maintenance assessment, target-compatibility notes) for
+  the stb libraries.
 - `research.md`, `data-model.md`, `contracts/`, and `quickstart.md` preserve the feature 001
   shared-core plus adapter design; generated apps depend only on the existing application contract
   and require no changes to `core` or `platform`.

@@ -6,9 +6,16 @@
   `third_party/stb/`, pinned to specific upstream versions, and link them only into the host
   generator build.
 - Rationale: Covers the required PNG/JPEG/BMP decode (FR-002) and deterministic scaling with a
-  single-file, dependency-free implementation. Because the generator runs on the development host
-  only, nothing new is linked into the controller firmware, preserving the feature 001 target
-  compatibility.
+  single-file, dependency-free implementation and no system package prerequisites.
+- Maintenance assessment: stb single-header libraries are widely adopted across the game and
+  graphics-tooling ecosystem, with a stable API surface and regular upstream fixes; the vendored
+  copies are pinned to specific upstream versions, isolating this project from upstream churn.
+  Abandonment risk is low and additionally mitigated because the vendored files are self-contained
+  and could be maintained in-tree if upstream went dormant; the used API surface (decode plus
+  resize) is small.
+- Target-compatibility notes: the libraries are linked only into the host generator build; nothing
+  new is compiled or linked into the controller firmware, so feature 001 controller target
+  compatibility is preserved.
 - Alternatives considered:
   - libpng + libjpeg system libraries: correct, but adds system package prerequisites and
     packaging friction for the single supported platform.

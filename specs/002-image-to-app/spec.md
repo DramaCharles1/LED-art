@@ -17,6 +17,7 @@
 - Q: What form should the generated application take? → A: Complete editable app project: build files plus C++ source with the image data embedded, matching the feature-001 app layout.
 - Q: How should the generator map full-color image colors to the panel's limited color depth? → A: Nearest-color mapping only; no dithering in v1.
 - Q: How should users invoke the generator? → A: New subcommand in the existing `ledart` CLI (e.g., `ledart generate --image <file> --out <app-dir>`).
+- Q: Should the spec state that any third-party dependency used by this feature must include documented justification, maintenance assessment, and target-compatibility notes? → A: Yes — recorded as an explicit functional requirement (FR-013) plus an assumption naming stb as the v1 dependency covered by it.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -131,6 +132,8 @@ the generator reports actionable errors and produces no misleading artifacts.
   feedback stating that only static images are supported.
 - **FR-012**: System MUST provide a new `ledart` generation subcommand that takes an input image and
   an output location and produces the generated application project.
+- **FR-013**: System MUST document justification, maintenance assessment, and target-compatibility
+  notes for any third-party dependency introduced for this feature (constitution requirement).
 
 ### Key Entities *(include if feature involves data)*
 
@@ -172,6 +175,8 @@ the generator reports actionable errors and produces no misleading artifacts.
 - Generated applications are intended to be human-readable and editable after generation.
 - The generator is delivered as an extension of the existing `ledart` CLI from feature 001, not as
   a separate tool.
+- The stb_image and stb_image_resize2 libraries are the v1 third-party dependencies covered by
+  FR-013; their documentation records are kept in research.md.
 - The letterbox background color defaults to black in v1.
 - The feature 001 simulator, build system, and baseline hardware workflow are available and
   unchanged prerequisites for this feature.
