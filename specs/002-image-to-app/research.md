@@ -10,9 +10,11 @@
 - Maintenance assessment: stb single-header libraries are widely adopted across the game and
   graphics-tooling ecosystem, with a stable API surface and regular upstream fixes; the vendored
   copies are pinned to specific upstream versions, isolating this project from upstream churn.
-  Abandonment risk is low and additionally mitigated because the vendored files are self-contained
-  and could be maintained in-tree if upstream went dormant; the used API surface (decode plus
-  resize) is small.
+  Note: upstream removed `stb_image_resize2.h` from master in commit `db69a229` (2026-10-19,
+  "deprecate stb_image_resize ... as they're moved"); our copy is pinned to the last revision
+  containing it (`2b2e64b`, v2.18). Abandonment risk is therefore real but mitigated: the vendored
+  files are self-contained, licensed public domain (Unlicense/MIT dual), and could be maintained
+  in-tree if upstream went dormant; the used API surface (decode plus resize) is small.
 - Target-compatibility notes: the libraries are linked only into the host generator build; nothing
   new is compiled or linked into the controller firmware, so feature 001 controller target
   compatibility is preserved.

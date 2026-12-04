@@ -24,3 +24,6 @@ CMakeUserPresets.json
 Thumbs.db
 *.tmp
 *.swp
+
+# Out-of-tree build dirs (e.g., build-sim)
+build-*/

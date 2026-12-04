@@ -18,10 +18,10 @@
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Vendor stb_image.h and stb_image_resize2.h (pinned upstream versions, license headers intact) into third_party/stb/, add a host-only INTERFACE library target `ledart::stb` (include dir third_party/stb) in cmake/Dependencies.cmake, and verify research.md Decision 1 records all three FR-013 dependency documentation elements (justification, maintenance assessment, target-compatibility notes)
-- [ ] T002 [P] Create test image fixtures in tests/fixtures/images/: sample.png, sample.jpg, sample.bmp (tiny, known pixels), corrupt.png (truncated file), animated.gif (GIF89a magic), apng.png (valid PNG containing an acTL chunk), oversized.png (valid PNG whose IHDR declares width 5000), unsupported.dat (unknown magic bytes)
-- [ ] T003 Create src/generator/ library skeleton: src/generator/CMakeLists.txt (STATIC lib ledart_generator, C++17, links ledart::stb and ledart::core) plus empty include/ and src/ dirs; register `src/generator` in the component foreach list in CMakeLists.txt
-- [ ] T004 [P] Extend tests/CMakeLists.txt following the existing pattern to register the new test directories tests/unit/generator/ and tests/integration/generator/
+- [X] T001 Vendor stb_image.h and stb_image_resize2.h (pinned upstream versions, license headers intact) into third_party/stb/, add a host-only INTERFACE library target `ledart::stb` (include dir third_party/stb) in cmake/Dependencies.cmake, and verify research.md Decision 1 records all three FR-013 dependency documentation elements (justification, maintenance assessment, target-compatibility notes)
+- [X] T002 [P] Create test image fixtures in tests/fixtures/images/: sample.png, sample.jpg, sample.bmp (tiny, known pixels), corrupt.png (truncated file), animated.gif (GIF89a magic), apng.png (valid PNG containing an acTL chunk), oversized.png (valid PNG whose IHDR declares width 5000), unsupported.dat (unknown magic bytes)
+- [X] T003 Create src/generator/ library skeleton: src/generator/CMakeLists.txt (STATIC lib ledart_generator, C++17, links ledart::stb and ledart::core) plus empty include/ and src/ dirs; register `src/generator` in the component foreach list in CMakeLists.txt
+- [X] T004 [P] Extend tests/CMakeLists.txt following the existing pattern to register the new test directories tests/unit/generator/ and tests/integration/generator/
 
 ---
 
