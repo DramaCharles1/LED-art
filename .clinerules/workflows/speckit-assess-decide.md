@@ -1,15 +1,11 @@
 ---
+description: Apply a go / needs-clarification / kill gate and hand survivors off into Spec-Driven Development
 name: speckit-assess-decide
-description: Apply a go / needs-clarification / kill gate and hand survivors off into
-  Spec-Driven Development
-compatibility: Requires spec-kit project structure with .specify/ directory
-metadata:
-  author: spec-kit-core
-  source: extension:assess
 ---
 
-# Assess Decide Skill
 
+<!-- Extension: assess -->
+<!-- Config: .specify/extensions/assess/ -->
 # Decide: Go, Clarify, or Kill
 
 Render the **verdict** on an assessed idea and record it at `.specify/assessments/<slug>/decision.md`. This is the gate between discovery and delivery: a **go** hands the idea off to `/speckit-specify`; a **kill** stops it with a documented reason; **needs-clarification** sends it back to an earlier stage. Killing ideas here is a success, not a failure — that is the entire point of an assessment pipeline.

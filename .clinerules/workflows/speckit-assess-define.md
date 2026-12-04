@@ -1,15 +1,11 @@
 ---
+description: 'Define the problem: who is affected, what hurts, goals, non-goals, and success metrics'
 name: speckit-assess-define
-description: 'Define the problem: who is affected, what hurts, goals, non-goals, and
-  success metrics'
-compatibility: Requires spec-kit project structure with .specify/ directory
-metadata:
-  author: spec-kit-core
-  source: extension:assess
 ---
 
-# Assess Define Skill
 
+<!-- Extension: assess -->
+<!-- Config: .specify/extensions/assess/ -->
 # Define the Problem
 
 Turn the intake and research into a crisp **problem definition** at `.specify/assessments/<slug>/problem.md`. This is the pivot of the pipeline: it converts a fuzzy idea into a sharply-stated *problem in the problem space* — who is affected, what hurts, and what success would look like — without proposing a solution.

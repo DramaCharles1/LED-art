@@ -1,15 +1,11 @@
 ---
+description: Capture and normalize a raw idea (text, URL, ticket, or codebase pointer) into an intake note
 name: speckit-assess-intake
-description: Capture and normalize a raw idea (text, URL, ticket, or codebase pointer)
-  into an intake note
-compatibility: Requires spec-kit project structure with .specify/ directory
-metadata:
-  author: spec-kit-core
-  source: extension:assess
 ---
 
-# Assess Intake Skill
 
+<!-- Extension: assess -->
+<!-- Config: .specify/extensions/assess/ -->
 # Intake an Idea
 
 Capture a raw idea — however rough — and normalize it into a single **intake note** at `.specify/assessments/<slug>/intake.md`. This is the front door of the assessment pipeline: it records *what the idea is and where it came from* without judging it yet. Later stages (`/speckit-assess-research`, `/speckit-assess-define`, `/speckit-assess-shape`, `/speckit-assess-decide`) build on it, and only survivors reach `/speckit-specify`.

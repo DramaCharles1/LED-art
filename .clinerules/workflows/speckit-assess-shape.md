@@ -1,15 +1,11 @@
 ---
+description: 'Shape a concept: solution options, scope, appetite, and trade-offs (no implementation design)'
 name: speckit-assess-shape
-description: 'Shape a concept: solution options, scope, appetite, and trade-offs (no
-  implementation design)'
-compatibility: Requires spec-kit project structure with .specify/ directory
-metadata:
-  author: spec-kit-core
-  source: extension:assess
 ---
 
-# Assess Shape Skill
 
+<!-- Extension: assess -->
+<!-- Config: .specify/extensions/assess/ -->
 # Shape a Concept
 
 Take the defined problem and shape a **concept** at `.specify/assessments/<slug>/concept.md`: the rough solution options, the scope/appetite, and the trade-offs between them. This is where the assessment crosses from problem space into solution space — but only at the *concept* level. Detailed design (architecture, data models, APIs, tasks) stays with `/speckit-specify` and the rest of the SDD lifecycle.

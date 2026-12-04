@@ -1,15 +1,11 @@
 ---
+description: Gather evidence — users, market, prior art, and data — to support or challenge the idea
 name: speckit-assess-research
-description: Gather evidence — users, market, prior art, and data — to support or
-  challenge the idea
-compatibility: Requires spec-kit project structure with .specify/ directory
-metadata:
-  author: spec-kit-core
-  source: extension:assess
 ---
 
-# Assess Research Skill
 
+<!-- Extension: assess -->
+<!-- Config: .specify/extensions/assess/ -->
 # Research an Idea
 
 Gather the **evidence** needed to judge an idea honestly, and record it at `.specify/assessments/<slug>/research.md`. This stage exists to *challenge* the idea as much as support it — surfacing prior art, real user signal, market context, and data so the later `/speckit-assess-define` and `/speckit-assess-decide` stages rest on facts, not enthusiasm.
