@@ -33,6 +33,8 @@ if(LEDART_BUILD_TESTS)
     if(LEDART_GENERATOR_UNIT_TEST_SOURCES)
         add_executable(ledart_generator_unit_tests ${LEDART_GENERATOR_UNIT_TEST_SOURCES})
         target_include_directories(ledart_generator_unit_tests PRIVATE unit unit/generator)
+        target_compile_definitions(ledart_generator_unit_tests PRIVATE
+            LEDART_FIXTURES_DIR="${CMAKE_SOURCE_DIR}/tests/fixtures")
         target_link_libraries(ledart_generator_unit_tests PRIVATE
             ledart::cli ledart::core ledart::generator Catch2::Catch2WithMain)
         catch_discover_tests(ledart_generator_unit_tests TEST_PREFIX "generator-unit: ")
