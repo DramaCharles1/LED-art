@@ -187,3 +187,24 @@ TEST_CASE("wrong-sized pixel buffer is rejected without writing files",
     CHECK_FALSE(std::filesystem::exists(dir.path() / "app" / "image_data.hpp"));
     CHECK_FALSE(std::filesystem::exists(dir.path() / "app" / "README.md"));
 }
+
+TEST_CASE("a failed write leaves no partial artifacts and no staging directory",
+          "[generator][project-writer]") {
+    // Assumes a non-root test process: without write permission the merge step
+    // fails and the staged project must be cleaned up completely.
+    ledart::test::TempDir dir;
+    const std::filesystem::path out_dir = dir.path() / "app";
+    std::filesystem::create_directories(out_dir);
+    const std::filesystem::perms original = std::filesystem::status(out_dir).permissions();
+    std::filesystem::permissions(out_dir, std::filesystem::perms::owner_write,
+                                 std::filesystem::perm_options::remove);
+
+    const auto diagnostics = write_project(out_dir, kSourceMeta, kFittedMeta, pattern_pixels());
+
+    // Restore permissions so the TempDir destructor can remove the tree.
+    std::filesystem::permissions(out_dir, original);
+
+    REQUIRE_FALSE(diagnostics.empty());
+    CHECK(std::filesystem::is_empty(out_dir));
+    CHECK_FALSE(std::filesystem::exists(dir.path() / "app.ledart-tmp"));
+}

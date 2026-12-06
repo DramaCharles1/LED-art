@@ -90,11 +90,11 @@
 
 ### Tests for User Story 3 ⚠️
 
-- [ ] T020 [US3] Write error-path tests in tests/unit/generator/test_generate_error_paths.cpp covering each contracts/cli-generate-contract.md Error Contract case: missing file, unsupported format (lists supported formats), animated input (static-only message), dimension limit (includes limit), unwritable out dir, profile mismatch — assert non-zero exit, stderr contains the contract message, and the out dir contains no files
+- [X] T020 [US3] Write error-path tests in tests/unit/generator/test_generate_error_paths.cpp covering each contracts/cli-generate-contract.md Error Contract case: missing file, unsupported format (lists supported formats), animated input (static-only message), dimension limit (includes limit), unwritable out dir, profile mismatch — assert non-zero exit, stderr contains the contract message, and the out dir contains no files
 
 ### Implementation for User Story 3
 
-- [ ] T021 [US3] Harden src/cli/generate_command.cpp error handling: map every loader/writer diagnostic to the contract error messages, and guarantee no partial artifacts on failure (write to a temp location and move into place only on success)
+- [X] T021 [US3] Harden src/cli/generate_command.cpp error handling: map every loader/writer diagnostic to the contract error messages, and guarantee no partial artifacts on failure (write to a temp location and move into place only on success)
 
 **Checkpoint**: All three user stories independently functional
 

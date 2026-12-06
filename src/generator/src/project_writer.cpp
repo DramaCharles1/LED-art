@@ -161,26 +161,66 @@ std::vector<Diagnostic> write_project(const std::filesystem::path& out_dir,
         {kReadmeName, make_readme(source_meta, fitted_meta)},
     }};
 
+    // Stage the project in a sibling directory and move it into place only when
+    // every file has been written: on failure no partial artifacts remain in
+    // `out_dir` (contracts/cli-generate-contract.md "Output Contract").
+    const std::filesystem::path staging =
+        out_dir.parent_path() / (out_dir.filename().string() + ".ledart-tmp");
     std::error_code ec;
-    std::filesystem::create_directories(out_dir, ec);
+    std::filesystem::remove_all(staging, ec); // clear stale leftovers from a crashed run
+    std::filesystem::create_directories(staging, ec);
     if (ec) {
         return {
             failure("cannot create output directory '" + out_dir.string() + "': " + ec.message())};
     }
 
     for (const auto& file_entry : files) {
-        const std::filesystem::path path = out_dir / file_entry.first;
         std::string reason;
-        if (!write_file(path, file_entry.second, reason)) {
-            // No partial artifacts: remove any project file already written.
+        if (!write_file(staging / file_entry.first, file_entry.second, reason)) {
+            std::error_code cleanup_ec;
+            std::filesystem::remove_all(staging, cleanup_ec);
+            return {failure("cannot write file '" + (out_dir / file_entry.first).string() +
+                            "': " + reason)};
+        }
+    }
+
+    const bool out_dir_exists = std::filesystem::exists(out_dir, ec);
+    if (!out_dir_exists) {
+        // Fresh output directory: a single rename moves the whole project into
+        // place atomically (staging and out_dir share the same filesystem).
+        std::filesystem::rename(staging, out_dir, ec);
+        if (ec) {
+            std::error_code cleanup_ec;
+            std::filesystem::remove_all(staging, cleanup_ec);
+            return {failure("cannot create output directory '" + out_dir.string() +
+                            "': " + ec.message())};
+        }
+        return {};
+    }
+
+    if (!std::filesystem::is_directory(out_dir, ec)) {
+        std::error_code cleanup_ec;
+        std::filesystem::remove_all(staging, cleanup_ec);
+        return {failure("cannot create output directory '" + out_dir.string() +
+                        "': path exists and is not a directory")};
+    }
+
+    // Existing directory: merge the three files. A failed move removes any file
+    // already moved so the destination never holds a partial project.
+    for (const auto& file_entry : files) {
+        std::filesystem::rename(staging / file_entry.first, out_dir / file_entry.first, ec);
+        if (ec) {
             for (const auto& written : files) {
                 std::error_code remove_ec;
                 std::filesystem::remove(out_dir / written.first, remove_ec);
             }
-            return {failure("cannot write file '" + path.string() + "': " + reason)};
+            std::error_code cleanup_ec;
+            std::filesystem::remove_all(staging, cleanup_ec);
+            return {failure("cannot write file '" + (out_dir / file_entry.first).string() +
+                            "': " + ec.message())};
         }
     }
-
+    std::filesystem::remove_all(staging, ec); // empty now
     return {};
 }
 
