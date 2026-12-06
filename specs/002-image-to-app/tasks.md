@@ -104,11 +104,11 @@
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] T022 [P] Add an image-to-app chapter to the v1 manual in docs/manual/: input requirements, generate usage, simulator validation, hardware deployment of generated apps (FR-009, constitution Principle IV)
-- [ ] T023 [P] Extend scripts/validation/validate_examples_simulator.sh (the `example-validation` CI gate) to generate a sample app into a known location and validate it compiles and runs in the simulator, enforcing SC-003
-- [ ] T024 Run the full quickstart.md validation end-to-end (build, generate, simulator run, error paths, ctest) and fix any discrepancies
-- [ ] T025 Verify SC-006 performance: generation of a 1024x1024 test image completes in under 10 seconds on the reference machine; optimize or document if not
-- [ ] T026 Run scripts/dev/format.sh and static analysis, then confirm all CI gates pass (formatting, static-analysis, simulator build/test, controller-board build/test)
+- [X] T022 [P] Add an image-to-app chapter to the v1 manual in docs/manual/: input requirements, generate usage, simulator validation, hardware deployment of generated apps (FR-009, constitution Principle IV)
+- [X] T023 [P] Extend scripts/validation/validate_examples_simulator.sh (the `example-validation` CI gate) to generate a sample app into a known location and validate it compiles and runs in the simulator, enforcing SC-003
+- [X] T024 Run the full quickstart.md validation end-to-end (build, generate, simulator run, error paths, ctest) and fix any discrepancies
+- [X] T025 Verify SC-006 performance: generation of a 1024x1024 test image completes in under 10 seconds on the reference machine; optimize or document if not
+- [X] T026 Run scripts/dev/format.sh and static analysis, then confirm all CI gates pass (formatting, static-analysis, simulator build/test, controller-board build/test)
 
 ---
 
