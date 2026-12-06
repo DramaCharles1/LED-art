@@ -65,6 +65,36 @@ the hardware runtime. A `ledart` binary built on the host has no link to a contr
 ends with an `error[run] target=hardware-baseline` message pointing here; the build and profile
 checks still run first, so compile errors and profile mismatches are reported as for the simulator.
 
+## Generated applications
+
+Applications produced by `ledart generate` (see
+`specs/002-image-to-app/quickstart.md`) deploy with the same flow. A generated project contains
+`main.cpp`, `image_data.hpp`, and a `README.md`; the image pixels are embedded in `image_data.hpp`
+as a compile-time `kImagePixels` array (always 64 x 32 x 3 = 6144 bytes for the v1-baseline
+panel), so the controller needs no runtime file system.
+
+```bash
+./build/bin/ledart generate --image <image.png> --out <generated-app-dir> --profile v1-baseline
+```
+
+To build and flash a generated app:
+
+1. Follow steps 1-4 of [Build and flash](#build-and-flash) above, using the generated app
+   directory as the application source: add `main.cpp` as the entry file and the generated
+   directory to the include path (so `image_data.hpp` resolves). No other generated file needs
+   to be added to the project.
+2. Validate the app in the simulator first with
+   `./build/bin/ledart run --target simulator --source <generated-app-dir> --entry main.cpp
+   --profile v1-baseline`; the hardware build uses the same unmodified sources.
+3. After flashing, the panel shows the image once at startup and keeps it displayed (the
+   generated frame hook is empty; the canvas persists between frames).
+
+Expected visual outcome: the panel shows a static, letterboxed image exactly as in the simulator
+preview - same fitted placement, black letterbox, and nearest-color mapping. Brightness and
+bit-depth reduction follow the documented PWM divergence: the generator emits full RGB888 and the
+hardware adapter owns the panel depth (see "Known simulator differences" in
+[parity-reference-scenarios.md](parity-reference-scenarios.md)).
+
 ## Record parity
 
 After running a reference scenario on the controller, review it with

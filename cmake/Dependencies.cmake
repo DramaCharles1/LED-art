@@ -27,6 +27,14 @@ if(LEDART_BUILD_SIMULATOR)
     add_library(ledart::sdl2 ALIAS ledart_sdl2)
 endif()
 
+# --- stb: single-header image decode and resize (host-only generator) --------------------
+# Justification, maintenance assessment, and target-compatibility notes are recorded in
+# specs/002-image-to-app/research.md (Decision 1, spec FR-013). Vendored pins are documented
+# in third_party/stb/README.md.
+add_library(ledart_stb INTERFACE)
+target_include_directories(ledart_stb INTERFACE "${CMAKE_SOURCE_DIR}/third_party/stb")
+add_library(ledart::stb ALIAS ledart_stb)
+
 # --- Catch2: unit and parity tests -------------------------------------------------------
 if(LEDART_BUILD_TESTS)
     find_package(Catch2 3 QUIET)

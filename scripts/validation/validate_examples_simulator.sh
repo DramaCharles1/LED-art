@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Compile and run both required example applications in the simulator; exit non-zero on any error.
-# This is the `example-validation` gate for the v1 done-gate.
+# Compile and run both required example applications in the simulator, and validate a freshly
+# generated image app the same way (SC-003); exit non-zero on any error. This is the
+# `example-validation` gate for the v1 done-gate.
 #
 # Usage:
 #   scripts/validation/validate_examples_simulator.sh [build-dir]   (default: build)
@@ -9,6 +10,7 @@
 #   LEDART_VALIDATION_FRAMES  frames to run per example (default: 30)
 #
 # Without a display (no DISPLAY or WAYLAND_DISPLAY) SDL is switched to its dummy video driver.
+# The generated sample app is written to <build-dir>/generated-app.
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -49,8 +51,22 @@ for example in "${examples[@]}"; do
     fi
 done
 
+# SC-003: every generated application passes the same gate. Generate a sample app from the
+# fixture image into a known location and run it unmodified in the simulator.
+generated_dir="${build_dir}/generated-app"
+echo "==> generated-app: generate from sample.png and run in simulator (${frames} frames)"
+if "${ledart}" generate --image "${repo_root}/tests/fixtures/images/sample.png" \
+        --out "${generated_dir}" --profile v1-baseline \
+    && "${ledart}" run --target simulator --source "${generated_dir}" --entry main.cpp \
+        --profile v1-baseline --frames "${frames}"; then
+    echo "    PASS generated-app"
+else
+    echo "    FAIL generated-app" >&2
+    failed+=("generated-app")
+fi
+
 if [[ ${#failed[@]} -gt 0 ]]; then
     echo "example-validation FAILED: ${failed[*]}" >&2
     exit 1
 fi
-echo "example-validation passed: ${examples[*]}"
+echo "example-validation passed: ${examples[*]} generated-app"

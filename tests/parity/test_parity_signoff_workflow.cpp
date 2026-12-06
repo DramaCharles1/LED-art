@@ -116,10 +116,13 @@ TEST_CASE("sign-off reports which reference scenarios still lack one", "[parity]
     const ParityStore store(store_path(dir));
 
     const Outcome first = record(store, signoff("scenario-01", SignoffStatus::Accepted));
-    CHECK_THAT(first.out, ContainsSubstring("still without a sign-off: scenario-02"));
+    CHECK_THAT(first.out, ContainsSubstring("still without a sign-off: scenario-02, scenario-03."));
 
     const Outcome second = record(store, signoff("scenario-02", SignoffStatus::Rejected));
-    CHECK_THAT(second.out, ContainsSubstring("Every reference scenario has a sign-off."));
+    CHECK_THAT(second.out, ContainsSubstring("still without a sign-off: scenario-03."));
+
+    const Outcome third = record(store, signoff("scenario-03", SignoffStatus::Accepted));
+    CHECK_THAT(third.out, ContainsSubstring("Every reference scenario has a sign-off."));
 
     // Rejected or accepted, an explicit status satisfies the coverage rule.
     CHECK(validate_signoff_coverage(reference_scenario_ids(), load_all(store)).empty());
@@ -135,8 +138,9 @@ TEST_CASE("coverage fails until every reference scenario is signed off", "[parit
     record(store, signoff("scenario-01", SignoffStatus::Accepted));
     const std::vector<Diagnostic> missing =
         validate_signoff_coverage(reference_scenario_ids(), load_all(store));
-    REQUIRE(missing.size() == 1);
+    REQUIRE(missing.size() == 2);
     CHECK_THAT(missing[0].message, ContainsSubstring("scenario-02"));
+    CHECK_THAT(missing[1].message, ContainsSubstring("scenario-03"));
 }
 
 TEST_CASE("an unknown scenario is rejected and nothing is stored", "[parity][signoff]") {

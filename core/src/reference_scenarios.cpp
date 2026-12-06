@@ -6,6 +6,7 @@ const std::vector<ReferenceScenario>& reference_scenarios() {
     static const std::vector<ReferenceScenario> scenarios{
         {"scenario-01", "Scrolling rainbow", "example1"},
         {"scenario-02", "Bouncing ball with fading trail", "example2"},
+        {"scenario-03", "Generated static image", "generated-image"},
     };
     return scenarios;
 }

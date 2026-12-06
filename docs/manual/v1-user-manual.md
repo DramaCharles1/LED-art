@@ -45,6 +45,49 @@ The two required examples, [example 1](../../apps/examples/example1/) and
 [example 2](../../apps/examples/example2/), are walked through in
 [example-workflows.md](example-workflows.md).
 
+## Generate an application from an image
+
+Instead of writing code, generate a complete, editable application from a static image: the
+generator decodes the image, scales it to fit the panel while preserving the aspect ratio
+(letterboxed on black), maps colors with nearest-color quantization (no dithering in v1), and
+writes an application project.
+
+```bash
+./build/bin/ledart generate --image <image.png> --out <app-dir> [--profile v1-baseline]
+```
+
+Input requirements:
+
+- Formats: PNG, JPEG, or BMP, detected from the file contents, not the file extension.
+- Static images only: GIF and animated PNG (APNG) inputs are rejected with a message stating
+  that v1 supports static images only.
+- Dimensions: at most 4096 x 4096 pixels; larger images are rejected before decoding.
+- Transparency: source alpha is composited onto the black letterbox background.
+
+On success the command prints a summary (detected format, original dimensions, fitted placement,
+and the files written) and creates exactly three files in `<app-dir>`: `main.cpp`,
+`image_data.hpp` (the pixels as a compile-time `kImagePixels` array, always 64 x 32 x 3 = 6144
+bytes for the v1-baseline panel), and a `README.md` with run instructions and source provenance.
+Output is deterministic: the same image and options produce byte-identical projects, with no
+timestamps and no source path recorded.
+
+Validate the generated project in the simulator exactly like a hand-written application:
+
+```bash
+./build/bin/ledart run --target simulator --source <app-dir> --entry main.cpp --profile v1-baseline
+```
+
+The virtual panel shows the letterboxed image. For a headless check (as CI runs it), set
+`SDL_VIDEODRIVER=dummy` and add `--frames 5` so the run ends by itself.
+
+Deploy the same unmodified project on the baseline hardware: follow "Generated applications" in
+[baseline-deployment.md](../hardware/baseline-deployment.md). The generated fixture app under
+[apps/examples/generated-image](../../apps/examples/generated-image/) takes part in the parity
+workflow as `scenario-03` (see
+[parity-reference-scenarios.md](../hardware/parity-reference-scenarios.md)), and the
+`example-validation` CI gate generates and runs a sample app on every pull request.
+
+
 ## Run in the simulator
 
 ```bash
@@ -95,6 +138,7 @@ error[build] target=simulator: Compilation of 'main.cpp' failed: main.cpp:2:1: e
 |-------|---------|-------------|
 | `usage` | The command line is malformed | Check the usage text printed below the error |
 | `validation` | An input was rejected (missing entry file, non-baseline profile) | Correct the named option |
+| `generate` | An image could not be converted into an application (unreadable file, unsupported format, animated input, oversized dimensions, unwritable output directory) | Fix the named input and run again; nothing is written on failure |
 | `build` | The entry file did not compile | Fix the first compiler error shown, then run again |
 | `run` | The application loaded or started badly, or threw while running | Add the missing `ledart_app_frame`, or fix the exception named |
 

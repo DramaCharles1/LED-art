@@ -26,7 +26,7 @@ endif()
 # Each component contributes its own CMakeLists.txt as later tasks add sources.
 # From the ESP32 hardware adapter (platform/hw_esp32_hub75) the host build compiles only the
 # toolchain-independent runtime; the ESP32 driver and firmware entry need the controller toolchain.
-foreach(component core platform/sim_sdl2 platform/hw_esp32_hub75 src/cli tests)
+foreach(component core platform/sim_sdl2 platform/hw_esp32_hub75 src/generator src/cli tests)
     if(EXISTS "${CMAKE_SOURCE_DIR}/${component}/CMakeLists.txt")
         add_subdirectory(${component})
     endif()

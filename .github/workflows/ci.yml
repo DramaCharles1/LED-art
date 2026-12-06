@@ -51,9 +51,10 @@ jobs:
           cppcheck --std=c++17 --language=c++ \
             --enable=warning,performance,portability \
             --inline-suppr --suppress=missingIncludeSystem \
+            --suppress=*:third_party/* \
             --error-exitcode=1 --quiet \
             -I core/include -I platform/sim_sdl2/include -I platform/hw_esp32_hub75/include \
-            -I src/cli \
+            -I src/cli -I src/generator/include -I third_party/stb \
             core platform src apps
 
   simulator-build-test:
