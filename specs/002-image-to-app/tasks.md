@@ -74,9 +74,9 @@
 
 ### Implementation for User Story 2
 
-- [ ] T017 [US2] Add parity test in tests/parity/test_generated_app_controller_build.cpp (mirroring tests/parity/test_examples_compile_and_run_simulator.cpp): build a generated fixture app for the hardware-baseline target path and assert the build succeeds with unmodified generated code (spec US2 acceptance scenario 2)
-- [ ] T018 [US2] Add a generated static-image reference scenario to the reference scenario catalog in core/include/reference_scenarios.hpp and core/src/reference_scenarios.cpp so parity sign-off can be recorded for a generated image app (reuses feature 001 parity workflow)
-- [ ] T019 [US2] Document hardware deployment of generated apps in docs/hardware/baseline-deployment.md: build and flash steps for a generated project plus expected visual outcome (FR-006, FR-009)
+- [X] T017 [US2] Add parity test in tests/parity/test_generated_app_controller_build.cpp (mirroring tests/parity/test_examples_compile_and_run_simulator.cpp): build a generated fixture app for the hardware-baseline target path and assert the build succeeds with unmodified generated code (spec US2 acceptance scenario 2)
+- [X] T018 [US2] Add a generated static-image reference scenario to the reference scenario catalog in core/include/reference_scenarios.hpp and core/src/reference_scenarios.cpp so parity sign-off can be recorded for a generated image app (reuses feature 001 parity workflow)
+- [X] T019 [US2] Document hardware deployment of generated apps in docs/hardware/baseline-deployment.md: build and flash steps for a generated project plus expected visual outcome (FR-006, FR-009)
 
 **Checkpoint**: User Stories 1 AND 2 both work independently
 

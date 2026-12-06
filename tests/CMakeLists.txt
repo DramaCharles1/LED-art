@@ -17,7 +17,8 @@ if(LEDART_BUILD_TESTS)
         target_include_directories(ledart_parity_tests PRIVATE unit)
         target_compile_definitions(ledart_parity_tests PRIVATE
             LEDART_EXAMPLES_DIR="${CMAKE_SOURCE_DIR}/apps/examples"
-            LEDART_DOCS_DIR="${CMAKE_SOURCE_DIR}/docs")
+            LEDART_DOCS_DIR="${CMAKE_SOURCE_DIR}/docs"
+            LEDART_FIXTURES_DIR="${CMAKE_SOURCE_DIR}/tests/fixtures")
         target_link_libraries(ledart_parity_tests PRIVATE
             ledart::cli ledart::core Catch2::Catch2WithMain)
         catch_discover_tests(ledart_parity_tests TEST_PREFIX "parity: ")

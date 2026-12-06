@@ -14,6 +14,8 @@ page lists every scenario.
 |-------------|-------|-------------|----------------------------|
 | `scenario-01` | Scrolling rainbow | [apps/examples/example1](../../apps/examples/example1/) | The gradient moves continuously, colors wrap without a visible seam, and every frame differs from the previous one. |
 | `scenario-02` | Bouncing ball with fading trail | [apps/examples/example2](../../apps/examples/example2/) | The ball reverses at every edge and never leaves the panel, and the trail fades smoothly behind it. |
+| | `scenario-03` | Generated static image | [apps/examples/generated-image](../../apps/examples/generated-image/) | The letterboxed test image (generated from `tests/fixtures/images/sample.png` by `ledart generate`) appears on the full 64x32 panel exactly as in the simulator preview: same fitted placement, black letterbox, and color mapping; the display is static (no motion). Brightness differences are the documented PWM-depth divergence, not a mismatch. |
+
 
 ## Sign-off requirements
 
