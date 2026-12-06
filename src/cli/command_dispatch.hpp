@@ -29,6 +29,13 @@ struct ValidateProfileOptions {
     std::string profile;
 };
 
+// `ledart generate --image <path> --out <dir> [--profile v1-baseline]`
+struct GenerateOptions {
+    std::string image;
+    std::string out;
+    std::string profile{"v1-baseline"};
+};
+
 // `ledart parity signoff --scenario <id> --sim-run <id> --hw-run <id> --result <r> [--notes <t>]`
 struct ParitySignoffOptions {
     std::string scenario;
@@ -44,12 +51,14 @@ struct CommandHandlers {
     std::function<int(const RunOptions&, std::ostream& out, std::ostream& err)> run;
     std::function<int(const ValidateProfileOptions&, std::ostream& out, std::ostream& err)>
         validate_profile;
+    std::function<int(const GenerateOptions&, std::ostream& out, std::ostream& err)> generate;
     std::function<int(const ParitySignoffOptions&, std::ostream& out, std::ostream& err)>
         parity_signoff;
 };
 
 // The production handlers: `run` for both targets, `validate-profile` against the v1 baseline,
-// and `parity signoff`. A handler left empty reports "not implemented".
+// `generate` for the image-to-app pipeline, and `parity signoff`. A handler left empty reports
+// "not implemented".
 CommandHandlers default_handlers();
 
 std::string usage_text();

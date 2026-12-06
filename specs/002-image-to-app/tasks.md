@@ -53,14 +53,14 @@
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T012 [US1] Write integration test in tests/integration/generator/test_generate_and_run_simulator.cpp: generate from tests/fixtures/images/sample.png into a temp dir, then invoke the simulator run pipeline (`--target simulator --frames 5` with SDL_VIDEODRIVER=dummy) and assert exit code 0 and a completed run (spec US1 acceptance scenarios 1-2)
+- [X] T012 [US1] Write integration test in tests/integration/generator/test_generate_and_run_simulator.cpp: generate from tests/fixtures/images/sample.png into a temp dir, then invoke the simulator run pipeline (`--target simulator --frames 5` with SDL_VIDEODRIVER=dummy) and assert exit code 0 and a completed run (spec US1 acceptance scenarios 1-2)
 
 ### Implementation for User Story 1
 
-- [ ] T013 [US1] Add GenerateOptions struct (image, out, profile) and a generate handler slot to the CommandHandlers struct in src/cli/command_dispatch.hpp, following the existing RunOptions pattern
-- [ ] T014 [US1] Implement src/cli/generate_command.hpp and src/cli/generate_command.cpp: parse `--image <path> --out <dir> [--profile v1-baseline]`, validate profile via ledart baseline validator, run loader -> fit -> quantize -> writer pipeline, print stdout summary (format, original dimensions, fitted placement, files written) and stderr diagnostics per contracts/cli-generate-contract.md, return kExitOk/kExitFailure/kExitUsage
-- [ ] T015 [US1] Wire the generate handler into parsing and default_handlers() in src/cli/command_dispatch.cpp, register generate_command.cpp in src/cli/CMakeLists.txt, and add the generate command to usage_text()
-- [ ] T016 [US1] Write unit tests in tests/unit/generator/test_cli_generate.cpp: success-path stdout summary content, unknown flag returns kExitUsage
+- [X] T013 [US1] Add GenerateOptions struct (image, out, profile) and a generate handler slot to the CommandHandlers struct in src/cli/command_dispatch.hpp, following the existing RunOptions pattern
+- [X] T014 [US1] Implement src/cli/generate_command.hpp and src/cli/generate_command.cpp: parse `--image <path> --out <dir> [--profile v1-baseline]`, validate profile via ledart baseline validator, run loader -> fit -> quantize -> writer pipeline, print stdout summary (format, original dimensions, fitted placement, files written) and stderr diagnostics per contracts/cli-generate-contract.md, return kExitOk/kExitFailure/kExitUsage
+- [X] T015 [US1] Wire the generate handler into parsing and default_handlers() in src/cli/command_dispatch.cpp, register generate_command.cpp in src/cli/CMakeLists.txt, and add the generate command to usage_text()
+- [X] T016 [US1] Write unit tests in tests/unit/generator/test_cli_generate.cpp: success-path stdout summary content, unknown flag returns kExitUsage
 
 **Checkpoint**: User Story 1 fully functional and independently testable (MVP)
 

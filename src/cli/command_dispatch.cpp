@@ -2,6 +2,7 @@
 
 #include "application_source_package.hpp"
 #include "diagnostics.hpp"
+#include "generate_command.hpp"
 #include "parity_signoff_command.hpp"
 #include "profile_validator.hpp"
 #include "run_hardware_command.hpp"
@@ -124,6 +125,26 @@ int dispatch_validate_profile(const std::vector<std::string>& args, std::ostream
     return handlers.validate_profile(options, out, err);
 }
 
+int dispatch_generate(const std::vector<std::string>& args, std::ostream& out, std::ostream& err,
+                      const CommandHandlers& handlers) {
+    FlagMap flags;
+    const std::string problem = parse_flags(args, 1, {"--image", "--out"}, {"--profile"}, flags);
+    if (!problem.empty()) {
+        return usage_error(err, problem);
+    }
+
+    GenerateOptions options;
+    options.image = flags["--image"];
+    options.out = flags["--out"];
+    if (flags.count("--profile") != 0) {
+        options.profile = flags["--profile"];
+    }
+    if (!handlers.generate) {
+        return not_implemented(err, "generate");
+    }
+    return handlers.generate(options, out, err);
+}
+
 int dispatch_parity(const std::vector<std::string>& args, std::ostream& out, std::ostream& err,
                     const CommandHandlers& handlers) {
     if (args.size() < 2 || args[1] != "signoff") {
@@ -166,6 +187,7 @@ CommandHandlers default_handlers() {
         return run_hardware_command(options, out, err);
     };
     handlers.validate_profile = validate_profile_command;
+    handlers.generate = generate_command;
     handlers.parity_signoff = [](const ParitySignoffOptions& options, std::ostream& out,
                                  std::ostream& err) {
         return parity_signoff_command(options, out, err);
@@ -178,6 +200,7 @@ std::string usage_text() {
            "  ledart validate-profile --profile v1-baseline\n"
            "  ledart run --target <simulator|hardware-baseline> --source <path> --entry <file>\n"
            "             --profile v1-baseline [--frames <n>]\n"
+           "  ledart generate --image <path> --out <dir> [--profile v1-baseline]\n"
            "  ledart parity signoff --scenario <id> --sim-run <id> --hw-run <id>\n"
            "             --result <accepted|rejected> [--notes <text>]\n";
 }
@@ -197,6 +220,9 @@ int dispatch(const std::vector<std::string>& args, std::ostream& out, std::ostre
     }
     if (command == "validate-profile") {
         return dispatch_validate_profile(args, out, err, handlers);
+    }
+    if (command == "generate") {
+        return dispatch_generate(args, out, err, handlers);
     }
     if (command == "parity") {
         return dispatch_parity(args, out, err, handlers);
